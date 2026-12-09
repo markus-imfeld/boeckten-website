@@ -13,7 +13,20 @@ a{color:#1a1a1a}a:hover{color:#2f5d50}
 .btn:hover{background:#2f5d50;color:#fff}
 .btn2{display:inline-block;padding:13px 23px;border:1px solid #1a1a1a;color:#1a1a1a;text-decoration:none;font-weight:500;font-size:15px}
 .btn2:hover{background:#1a1a1a;color:#fff}
-html{scroll-behavior:smooth}</style>
+html{scroll-behavior:smooth}
+.lb-zoom{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgba(15,15,14,.94);display:none;align-items:center;justify-content:center;z-index:1000;flex-direction:column}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:82vh;object-fit:contain;display:block;background:#fff}
+#lb .cap{color:#e8e8e4;font-size:14px;margin-top:14px;text-align:center;padding:0 60px}
+#lb .cnt{color:#9a9a94;font-size:13px;margin-top:4px}
+#lb button{position:absolute;background:none;border:0;color:#fff;font:300 40px/1 'IBM Plex Sans',sans-serif;cursor:pointer;padding:16px;opacity:.8}
+#lb button:hover{opacity:1}
+#lb .x{top:8px;right:12px;font-size:34px}
+#lb .pv{left:8px;top:50%;transform:translateY(-50%)}
+#lb .nx{right:8px;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){#lb .pv,#lb .nx{display:none}#lb .cap{padding:0 20px}}
+</style>
 </head>
 <body>
 
@@ -83,5 +96,23 @@ Diese Seite dient der allgemeinen Information und bildet keinen Bestandteil eine
 </div>
 </div>
 
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><button class="x" aria-label="Schliessen">&times;</button><button class="pv" aria-label="Vorheriges Bild">&#8249;</button><img alt=""><div class="cap"></div><div class="cnt"></div><button class="nx" aria-label="Nächstes Bild">&#8250;</button></div>
+<script>
+(function(){
+var imgs=[].slice.call(document.querySelectorAll('img[src^="bilder/"]'));
+var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.cap'),cnt=lb.querySelector('.cnt'),i=0,sx=null;
+function txt(el){var f=el.closest('figure');var c=f&&f.querySelector('figcaption');return c?c.textContent:el.alt;}
+function show(n){i=(n+imgs.length)%imgs.length;var el=imgs[i];im.src=el.getAttribute('src');im.alt=el.alt;cap.textContent=txt(el);cnt.textContent=(i+1)+' / '+imgs.length;}
+function open(n){show(n);lb.classList.add('on');document.body.style.overflow='hidden';}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+imgs.forEach(function(el,n){el.classList.add('lb-zoom');el.setAttribute('tabindex','0');el.addEventListener('click',function(){open(n);});el.addEventListener('keydown',function(e){if(e.key==='Enter')open(n);});});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1);};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1);};
+lb.addEventListener('click',function(e){if(e.target===lb)close();});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?i+1:i-1);sx=null;});
+})();
+</script>
 </body>
 </html>
