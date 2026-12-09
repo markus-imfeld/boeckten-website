@@ -77,6 +77,8 @@ h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.6vw,68px);lin
 /* Units */
 .units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
 .unit{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.units-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.units-4 .unit figure img{aspect-ratio:16/9}
 .unit figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .unit figcaption{display:none}
 .unit-b{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
