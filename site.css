@@ -261,3 +261,6 @@ h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.6vw,68px);lin
   #lb .cap{padding:0 20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.tag-m{color:#8a5a1c}
+.tag-m::before{background:#c08a3e}
+.price-sub{font-size:14px;color:var(--mute);margin:-14px 0 20px}
