@@ -1,112 +1,259 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eigentumswohnungen Böckten – MFH Hauptstrasse 58</title>
-<meta name="description" content="Drei Eigentumswohnungen im Neubau, Hauptstrasse 58, 4461 Böckten: 4½ Zimmer und zwei Dach-Maisonetten mit Galerie, Hobbyraum und fertig geplanter Küche.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1a1a1a;background:#fff}
-a{color:#1a1a1a}a:hover{color:#2f5d50}
-.btn{display:inline-block;padding:14px 24px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:500;font-size:15px}
-.btn:hover{background:#2f5d50;color:#fff}
-.btn2{display:inline-block;padding:13px 23px;border:1px solid #1a1a1a;color:#1a1a1a;text-decoration:none;font-weight:500;font-size:15px}
-.btn2:hover{background:#1a1a1a;color:#fff}
-html{scroll-behavior:smooth}
-.lb-zoom{cursor:zoom-in}
-#lb{position:fixed;inset:0;background:rgba(15,15,14,.94);display:none;align-items:center;justify-content:center;z-index:1000;flex-direction:column}
-#lb.on{display:flex}
-#lb img{max-width:92vw;max-height:82vh;object-fit:contain;display:block;background:#fff}
-#lb .cap{color:#e8e8e4;font-size:14px;margin-top:14px;text-align:center;padding:0 60px}
-#lb .cnt{color:#9a9a94;font-size:13px;margin-top:4px}
-#lb button{position:absolute;background:none;border:0;color:#fff;font:300 40px/1 'IBM Plex Sans',sans-serif;cursor:pointer;padding:16px;opacity:.8}
-#lb button:hover{opacity:1}
-#lb .x{top:8px;right:12px;font-size:34px}
-#lb .pv{left:8px;top:50%;transform:translateY(-50%)}
-#lb .nx{right:8px;top:50%;transform:translateY(-50%)}
-@media(max-width:700px){#lb .pv,#lb .nx{display:none}#lb .cap{padding:0 20px}}
-</style>
+<title>Hauptstrasse 58, Böckten – Eigentumswohnungen mit hochwertigem Ausbau</title>
+<meta name="description" content="Drei Eigentumswohnungen im Neubau an der Hauptstrasse 58 in 4461 Böckten BL: 4½-Zimmer-Gartenwohnung und zwei Dach-Maisonetten mit Galerie. Massgefertigte Küchen, Eichenparkett, Lift, Hobbyraum. Ab CHF 900'000.">
+<link rel="canonical" href="https://hauptstrasse58-boeckten.ch/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Hauptstrasse 58, Böckten – Eigentumswohnungen">
+<meta property="og:description" content="Drei Eigentumswohnungen mit hochwertigem Ausbau: 4½-Zimmer-Gartenwohnung und zwei Dach-Maisonetten mit Galerie. Ab CHF 900'000.">
+<meta property="og:image" content="https://hauptstrasse58-boeckten.ch/bilder/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hauptstrasse58-boeckten.ch/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1c1a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bilder/render-aussen.webp" as="image">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<div style="width:100%;max-width:1440px;margin:0 auto;background:#fff">
+<header id="top" class="hdr">
+  <a href="#" class="brand" aria-label="Hauptstrasse 58, Böckten – zum Seitenanfang"><span class="brand-n">Hauptstrasse 58</span><span class="brand-o">Böckten</span></a>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation">
+    <a href="#wohnungen">Wohnungen</a><a href="#einblicke">Einblicke</a><a href="#ausstattung">Ausstattung</a><a href="#plaene">Pläne</a><a href="#lage">Lage</a><a href="#kauf">Kaufablauf</a>
+  </nav>
+  <a href="#kontakt" class="hdr-cta">Kontakt</a>
+  <button class="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
 
-<div style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding:20px 56px">
-<div style="font-size:16px;font-weight:600">MFH Hauptstrasse 58, Böckten</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
-<a href="#objekte" style="text-decoration:none">Objekte</a><a href="#einblicke" style="text-decoration:none">Einblicke</a><a href="#lage" style="text-decoration:none">Lage</a><a href="#kueche" style="text-decoration:none">Küche</a><a href="#plaene" style="text-decoration:none">Pläne</a><a href="#ausbau" style="text-decoration:none">Ausbau</a><a href="#ablauf" style="text-decoration:none">Kaufablauf</a><a href="#kontakt" style="text-decoration:none;font-weight:600">Kontakt</a>
-</div>
-</div>
+<section class="hero">
+  <img src="bilder/render-aussen.webp" srcset="bilder/render-aussen-1200.webp 1200w, bilder/render-aussen.webp 2400w" sizes="100vw" alt="Mehrfamilienhaus Hauptstrasse 58 in Böckten, Gartenseite mit Balkonen und Gartensitzplätzen" class="hero-img nolb">
+  <div class="hero-in">
+    <p class="eyebrow">Neubau · Stockwerkeigentum · 4461 Böckten BL</p>
+    <h1>Drei Eigentumswohnungen mit hochwertigem Ausbau</h1>
+    <p class="hero-lead">Eine 4½-Zimmer-Gartenwohnung und zwei Dach-Maisonetten mit Galerie. Jede mit eigenem Hobbyraum, Lift bis ins Dachgeschoss und massgefertigter Küche.</p>
+    <div class="btns"><a class="btn btn-light" href="#wohnungen">Wohnungen ansehen</a><a class="btn btn-ghost" href="#kontakt">Dokumentation anfragen</a></div>
+  </div>
+</section>
 
-<div style="padding:40px 56px 40px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end">
-<h1 style="flex:3 1 480px;margin:0;font-size:52px;line-height:1.1;font-weight:500;letter-spacing:-0.01em">Eigentumswohnungen<br>in Böckten</h1>
-<div style="flex:2 1 320px;display:flex;flex-direction:column;gap:20px">
-<p style="margin:0;font-size:17px;line-height:1.55;color:#3a3a37">Neubau mit sechs Wohnungen und hochwertigem Ausbau. Drei davon im Stockwerkeigentum: eine 4½-Zimmer-Wohnung im Erdgeschoss und zwei Dach-Maisonetten mit Galerie. Jede mit eigenem Hobbyraum, Lift bis ins Dachgeschoss und massgefertigter Küche von Holz Ausbau.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#kontakt">Unterlagen anfragen</a><a class="btn2" href="#objekte">Zu den Objekten</a></div>
-</div>
-</div>
-
-<div style="margin:0 56px 64px"><img src="bilder/render-aussen.webp" alt="MFH Hauptstrasse 58, Böckten, Gartenseite mit Balkonen und Gartensitzplätzen" style="display:block;width:100%;height:auto;max-height:720px;object-fit:cover"><div style="margin-top:8px;font-size:13px;color:#5a5a56">Visualisierung, unverbindlich</div></div>
-
-<div id="objekte" style="border-top:1px solid #1a1a1a;margin:0 56px;padding:40px 0 64px;display:flex;flex-wrap:wrap;gap:24px 64px">
-<h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Verkaufsobjekte</h2>
-<div style="flex:3 1 520px;min-width:0"><div style="overflow-x:auto"><div style="display:grid;grid-template-columns:70px 1.3fr 1.3fr 110px 1.2fr 1.1fr 130px;gap:16px;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:13px;color:#5a5a56;min-width:860px"><div>Whg.</div><div>Geschoss / Typ</div><div>Aussenraum</div><div>Wohnfläche</div><div>Hobbyraum UG</div><div>Verkaufspreis</div><div>Status</div></div><div style="display:grid;grid-template-columns:70px 1.3fr 1.3fr 110px 1.2fr 1.1fr 130px;gap:16px;padding:14px 0;border-bottom:1px solid #d4d4d0;font-size:15px;min-width:860px"><div><b>W2</b></div><div>Erdgeschoss<br>4½ Zimmer</div><div>Gartensitzplatz ca. 20 m²</div><div>112.1 m²</div><div>96.01 m², interne Treppe</div><div>CHF 900'000</div><div>frei</div></div><div style="display:grid;grid-template-columns:70px 1.3fr 1.3fr 110px 1.2fr 1.1fr 130px;gap:16px;padding:14px 0;border-bottom:1px solid #d4d4d0;font-size:15px;min-width:860px"><div><b>W5</b></div><div>Dachgeschoss<br>Maisonette mit Galerie</div><div>Dachbalkon 27.96 m²</div><div>154.5 m²</div><div>18.65 m²</div><div>CHF 1'240'000</div><div>frei</div></div><div style="display:grid;grid-template-columns:70px 1.3fr 1.3fr 110px 1.2fr 1.1fr 130px;gap:16px;padding:14px 0;border-bottom:1px solid #1a1a1a;font-size:15px;min-width:860px"><div><b>W6</b></div><div>Dachgeschoss<br>Maisonette mit Galerie</div><div>Dachbalkon 27.96 m²</div><div>155.0 m²</div><div>16.84 m²</div><div>CHF 1'240'000</div><div>frei</div></div></div><p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#5a5a56">Wohnfläche: Summe der Bodenflächen gemäss Grundrissplänen, bei W5 und W6 inkl. Galerie (ca. 55 m²). Hobbyraum im Untergeschoss inbegriffen. W5 und W6 sind spiegelbildlich aufgebaut. Flächenangaben ca.; massgebend sind die Begründungsakte und der Kaufvertrag.</p></div>
-</div>
-
-<div id="einblicke" style="border-top:1px solid #1a1a1a;margin:0 56px;padding:40px 0 64px;display:flex;flex-wrap:wrap;gap:24px 64px">
-<h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Einblicke</h2>
-<div style="flex:3 1 520px;min-width:0"><p style="margin:0 0 24px;font-size:17px;line-height:1.55;max-width:640px">Hochwertiger Ausbau bis ins Detail: Eichenparkett in allen Wohnräumen, massgefertigte Küchen mit Granitabdeckung und Miele-Geräten, Bäder mit grossformatiger Keramik und bodenebenen Duschen. In den Dachwohnungen öffnet sich die Galerie unter dem Dach mit Dachfenstern.</p><div style="display:flex;flex-direction:column;gap:32px"><figure style="margin:0;flex:1 1 100%;min-width:0"><img src="bilder/render-eingang.webp" alt="Eingangsseite mit Hauseingang" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">Eingangsseite</figcaption></figure><figure style="margin:0;flex:1 1 100%;min-width:0"><img src="bilder/render-w2-wohnen.webp" alt="Wohnen und Essen W2, Erdgeschoss" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">W2, Wohnen und Essen mit Zugang zum Gartensitzplatz und Treppe zum Hobbyraum</figcaption></figure><figure style="margin:0;flex:1 1 100%;min-width:0"><img src="bilder/render-w5-galerie.webp?v=2" alt="Galerie W5 und W6 unter dem Dach" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">W5 / W6, Galerie unter dem Dach, rund 55 m²</figcaption></figure><div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start"><figure style="margin:0;flex:2 1 420px;min-width:0"><img src="bilder/render-w5-bad.webp" alt="Bad W5 und W6, Dachgeschoss" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">W5 / W6, Bad mit Dachfenster über der Dusche</figcaption></figure><figure style="margin:0;flex:1 1 240px;min-width:0"><img src="bilder/render-w2-bad.webp" alt="Dusche/WC W2, Erdgeschoss" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">W2, Dusche/WC</figcaption></figure></div></div><p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#5a5a56">Visualisierungen unverbindlich. Möblierung und Dekoration nicht im Kaufpreis enthalten; massgebend sind Pläne und Baubeschrieb.</p></div>
+<div class="facts">
+  <div><b>3</b><span>Eigentumswohnungen</span></div>
+  <div><b>112–155 m²</b><span>Wohnfläche</span></div>
+  <div><b>ab CHF 900'000</b><span>Verkaufspreis</span></div>
+  <div><b>UG bis DG</b><span>Personenlift</span></div>
 </div>
 
-<div id="lage" style="border-top:1px solid #1a1a1a;margin:0 56px;padding:40px 0 64px;display:flex;flex-wrap:wrap;gap:24px 64px">
-<h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Lage</h2>
-<div style="flex:3 1 520px;min-width:0"><p style="margin:0 0 20px;font-size:17px;line-height:1.55;max-width:640px">Böckten ist eine Wohngemeinde mit rund 800 Einwohnerinnen und Einwohnern im mittleren Ergolztal, zwischen Sissach und Gelterkinden, Kanton Basel-Landschaft.</p><div style="border-top:1px solid #d4d4d0"><div style="padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px">Einkauf, Schulen und Dienstleistungen in Sissach und Gelterkinden in wenigen Minuten</div><div style="padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px">Bahnhöfe Sissach und Gelterkinden in der Nähe, Anschluss Richtung Basel und Olten</div><div style="padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px">Mit dem Auto rund 30 Minuten nach Basel</div><div style="padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px">Naherholung vor der Haustür: Rebberge, Wald und Ergolz</div></div></div>
-</div>
+<main>
 
-<div id="kueche" style="border-top:1px solid #1a1a1a;margin:0 56px;padding:40px 0 64px;display:flex;flex-wrap:wrap;gap:24px 64px">
-<h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Küche</h2>
-<div style="flex:3 1 520px;min-width:0"><p style="margin:0 0 20px;font-size:17px;line-height:1.55;max-width:640px">Massgefertigte L-Küchen aus der eigenen Schreinerei von Holz Ausbau, auf den jeweiligen Raum abgestimmt: Granitabdeckung, grifflose Fronten, Hochschränke für Kühlschrank und Backofen, Miele-Geräte und Blum-Auszüge.</p><div style="border-top:1px solid #d4d4d0"><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Fronten</div><div style="flex:1 1 280px">matt, grifflos; Farbe nach Bemusterung (Abbildung: Anthrazit)</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Arbeitsplatte</div><div style="flex:1 1 280px">Granit, 3 cm, geschliffen</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Geräte</div><div style="flex:1 1 280px">Miele: Kühlschrank, Backofen 60 cm, Induktion 80 cm, Flachschirmhaube, Geschirrspüler vollintegriert</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Beschläge</div><div style="flex:1 1 280px">Blum TIP-ON BLUMOTION, Auszüge LEGRABOX pure</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Spüle / Armatur</div><div style="flex:1 1 280px">BLANCO SUBLINE 500-U Silgranit, Franke mit Brause</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Beleuchtung</div><div style="flex:1 1 280px">LED-Profile unter den Oberschränken</div></div></div><div style="display:flex;flex-direction:column;gap:24px;margin-top:32px"><figure style="margin:0;flex:1 1 100%;min-width:0"><img src="bilder/render-w2-kueche.webp?v=2" alt="Küche W2, Erdgeschoss" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">W2, Erdgeschoss: Küche offen zum Wohn- und Essbereich</figcaption></figure><div style="display:flex;flex-wrap:wrap;gap:24px"><figure style="margin:0;flex:1 1 300px;min-width:0"><img src="bilder/render-w5-kueche.webp" alt="Küche W5, Dachgeschoss" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">W5, Dachgeschoss</figcaption></figure><figure style="margin:0;flex:1 1 300px;min-width:0"><img src="bilder/render-w6-kueche.webp" alt="Küche W6, Dachgeschoss" loading="lazy" style="display:block;width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">W6, Dachgeschoss (spiegelbildlich)</figcaption></figure></div></div><div style="margin-top:28px;font-size:14px;font-weight:600">Küchenplanung aus der Vogelperspektive</div><div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:10px"><figure style="margin:0;flex:1 1 180px;min-width:0"><img src="bilder/kueche-w2-design.webp" alt="Küchenplanung W2, Vogelperspektive" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:6px;font-size:13px;color:#5a5a56">Planung W2</figcaption></figure><figure style="margin:0;flex:1 1 180px;min-width:0"><img src="bilder/kueche-w5-design.webp" alt="Küchenplanung W5, Vogelperspektive" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:6px;font-size:13px;color:#5a5a56">Planung W5</figcaption></figure><figure style="margin:0;flex:1 1 180px;min-width:0"><img src="bilder/kueche-w6-design.webp" alt="Küchenplanung W6, Vogelperspektive" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:6px;font-size:13px;color:#5a5a56">Planung W6</figcaption></figure></div><p style="margin:12px 0 0;font-size:14px;line-height:1.55;color:#5a5a56">Küchenplanung, Visualisierung unverbindlich. Gerätemodelle gemäss Planungsstand; gleichwertige Nachfolgemodelle vorbehalten.</p></div>
-</div>
+<section class="sec intro">
+  <div class="intro-txt">
+    <p class="kicker">Das Projekt</p>
+    <h2 class="display">Wohnen im Ergolztal, ausgebaut bis ins Detail.</h2>
+    <p>Das Mehrfamilienhaus an der Hauptstrasse 58 umfasst sechs Wohnungen. Drei davon werden im Stockwerkeigentum verkauft: die Gartenwohnung im Erdgeschoss und die beiden Maisonetten unter dem Dach.</p>
+    <p>Eichenparkett in allen Wohnräumen, Küchen nach Mass aus der Schreinerei von Holz Ausbau mit Granitabdeckung und Miele-Geräten, Bäder mit bodenebenen Duschen. Architektur, Bauleitung und Verkauf liegen bei HBY Property, alles aus einer Hand.</p>
+  </div>
+  <figure class="intro-img"><img src="bilder/render-eingang.webp" srcset="bilder/render-eingang-1200.webp 1200w, bilder/render-eingang.webp 2400w" sizes="(min-width:1000px) 55vw, 100vw" alt="Eingangsseite des Mehrfamilienhauses mit Hauseingang" loading="lazy"><figcaption>Eingangsseite</figcaption></figure>
+</section>
 
-<div id="ausbau" style="border-top:1px solid #1a1a1a;margin:0 56px;padding:40px 0 64px;display:flex;flex-wrap:wrap;gap:24px 64px">
-<h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Ausbau</h2>
-<div style="flex:3 1 520px;min-width:0"><div style="border-top:1px solid #d4d4d0"><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Konstruktion</div><div style="flex:1 1 280px">Satteldach mit Dachaufbauten und Dachflächenfenstern, Lichtschächte im UG</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Lift</div><div style="flex:1 1 280px">Personenlift vom Untergeschoss bis ins Dachgeschoss</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Böden</div><div style="flex:1 1 280px">Parkett in Wohnräumen, Zimmern, Galerie und Hobbyräumen; Keramik in Nasszellen</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Wände / Decken</div><div style="flex:1 1 280px">Abrieb, in Nasszellen Keramik; Decken Weissputz</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Raumhöhen</div><div style="flex:1 1 280px">lichte Höhe ca. 2.50 m (EG/OG), ca. 2.40 m (DG)</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">Käuferwünsche</div><div style="flex:1 1 280px">Je nach Baufortschritt individuell möglich, Mehr- und Minderkosten werden transparent ausgewiesen</div></div></div><p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#5a5a56">Massgebend ist der detaillierte Baubeschrieb als Bestandteil des Kaufvertrags.</p></div>
-</div>
+<section id="wohnungen" class="sec">
+  <div class="sec-head"><p class="kicker">Verkaufsobjekte</p><h2 class="display">Die Wohnungen</h2></div>
+  <div class="units">
+    <article class="unit">
+      <figure><img src="bilder/render-w2-wohnen.webp" srcset="bilder/render-w2-wohnen-1200.webp 1200w, bilder/render-w2-wohnen.webp 2400w" sizes="(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw" alt="W2, Wohnen und Essen mit Zugang zum Gartensitzplatz" loading="lazy"><figcaption>W2, Wohnen und Essen mit Zugang zum Gartensitzplatz und Treppe zum Hobbyraum</figcaption></figure>
+      <div class="unit-b">
+        <div class="unit-top"><span>W2 · Erdgeschoss</span><span class="tag">verfügbar</span></div>
+        <h3>4½-Zimmer-Gartenwohnung</h3>
+        <dl><dt>Wohnfläche</dt><dd>112.1 m²</dd><dt>Aussenraum</dt><dd>Gartensitzplatz ca. 20 m²</dd><dt>Hobbyraum UG</dt><dd>96.01 m², interne Treppe</dd></dl>
+        <p class="price">CHF 900'000</p>
+        <div class="unit-a"><a class="btn btn-dark" href="mailto:markus.imfeld@hby.ch?subject=Anfrage%20W2%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Anfragen</a><a class="lnk" href="#plaene">Grundriss</a></div>
+      </div>
+    </article>
+    <article class="unit">
+      <figure><img src="bilder/render-w5-galerie.webp?v=2" srcset="bilder/render-w5-galerie-1200.webp 1200w, bilder/render-w5-galerie.webp?v=2 2400w" sizes="(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw" alt="W5, Galerie unter dem Dach" loading="lazy"><figcaption>W5 / W6, Galerie unter dem Dach, rund 55 m²</figcaption></figure>
+      <div class="unit-b">
+        <div class="unit-top"><span>W5 · Dachgeschoss</span><span class="tag">verfügbar</span></div>
+        <h3>Dach-Maisonette mit Galerie</h3>
+        <dl><dt>Wohnfläche</dt><dd>154.5 m² inkl. Galerie</dd><dt>Aussenraum</dt><dd>Dachbalkon 27.96 m²</dd><dt>Hobbyraum UG</dt><dd>18.65 m²</dd></dl>
+        <p class="price">CHF 1'240'000</p>
+        <div class="unit-a"><a class="btn btn-dark" href="mailto:markus.imfeld@hby.ch?subject=Anfrage%20W5%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Anfragen</a><a class="lnk" href="#plaene">Grundriss</a></div>
+      </div>
+    </article>
+    <article class="unit">
+      <figure><img src="bilder/render-w6-kueche.webp" srcset="bilder/render-w6-kueche-1200.webp 1200w, bilder/render-w6-kueche.webp 2000w" sizes="(min-width:1100px) 33vw, (min-width:700px) 50vw, 100vw" alt="W6, Küche im Dachgeschoss" loading="lazy"><figcaption>W6, Küche im Dachgeschoss</figcaption></figure>
+      <div class="unit-b">
+        <div class="unit-top"><span>W6 · Dachgeschoss</span><span class="tag">verfügbar</span></div>
+        <h3>Dach-Maisonette mit Galerie</h3>
+        <dl><dt>Wohnfläche</dt><dd>155.0 m² inkl. Galerie</dd><dt>Aussenraum</dt><dd>Dachbalkon 27.96 m²</dd><dt>Hobbyraum UG</dt><dd>16.84 m²</dd></dl>
+        <p class="price">CHF 1'240'000</p>
+        <div class="unit-a"><a class="btn btn-dark" href="mailto:markus.imfeld@hby.ch?subject=Anfrage%20W6%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Anfragen</a><a class="lnk" href="#plaene">Grundriss</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note">Wohnfläche: Summe der Bodenflächen gemäss Grundrissplänen, bei W5 und W6 inkl. Galerie (ca. 55 m²). Hobbyraum im Untergeschoss im Preis inbegriffen. W5 und W6 sind spiegelbildlich aufgebaut. Flächenangaben ca.; massgebend sind die Begründungsakte und der Kaufvertrag.</p>
+</section>
 
-<div id="plaene" style="border-top:1px solid #1a1a1a;margin:0 56px;padding:40px 0 64px;display:flex;flex-wrap:wrap;gap:24px 64px"><h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Grundrisse, Schnitt und Ansichten</h2><div style="flex:3 1 520px;min-width:0"><div style="display:flex;flex-wrap:wrap;gap:32px"><figure style="margin:0;flex:1 1 420px;min-width:0"><img src="bilder/grundriss-eg.jpg" alt="Erdgeschoss mit Umgebung, W2 (1:100)" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">Erdgeschoss mit Umgebung, W2 (1:100)</figcaption></figure><figure style="margin:0;flex:1 1 420px;min-width:0"><img src="bilder/grundriss-dg.jpg" alt="Dachgeschoss, W5 und W6 (1:100)" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">Dachgeschoss, W5 und W6 (1:100)</figcaption></figure><figure style="margin:0;flex:1 1 420px;min-width:0"><img src="bilder/grundriss-galerie.jpg" alt="Galeriegeschoss, W5 und W6 (1:100)" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">Galeriegeschoss, W5 und W6 (1:100)</figcaption></figure><figure style="margin:0;flex:1 1 420px;min-width:0"><img src="bilder/grundriss-ug.jpg" alt="Untergeschoss, Hobbyräume W2, W5 und W6 (1:100)" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">Untergeschoss, Hobbyräume W2, W5 und W6 (1:100)</figcaption></figure><figure style="margin:0;flex:1 1 420px;min-width:0"><img src="bilder/schnitt.jpg" alt="Schnitt (1:100), lichte Raumhöhen ca. 2.50 m EG/OG, 2.40 m DG" style="display:block;width:100%;height:auto;border:1px solid #d4d4d0;box-sizing:border-box"><figcaption style="margin-top:8px;font-size:14px;color:#3a3a37">Schnitt (1:100), lichte Raumhöhen ca. 2.50 m EG/OG, 2.40 m DG</figcaption></figure></div><div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:32px"><figure style="margin:0;flex:1 1 300px;min-width:0"><img src="bilder/ansicht-1.jpg" alt="Ansicht 1" style="display:block;width:100%;height:auto"></figure><figure style="margin:0;flex:1 1 300px;min-width:0"><img src="bilder/ansicht-2.jpg" alt="Ansicht 2" style="display:block;width:100%;height:auto"></figure><figure style="margin:0;flex:1 1 300px;min-width:0"><img src="bilder/ansicht-3.jpg" alt="Ansicht 3" style="display:block;width:100%;height:auto"></figure><figure style="margin:0;flex:1 1 300px;min-width:0"><img src="bilder/ansicht-4.jpg" alt="Ansicht 4" style="display:block;width:100%;height:auto"></figure></div><p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#5a5a56">Ansichten (1:200). Pläne unverbindlich, nicht massstäblich gedruckt. Stand der Pläne: 28.09.2026.</p></div></div>
+<section id="einblicke" class="sec">
+  <div class="sec-head"><p class="kicker">Einblicke</p><h2 class="display">Räume mit Licht und klaren Materialien</h2></div>
+  <div class="gal">
+    <figure class="g-wide"><img src="bilder/render-w2-wohnen.webp" srcset="bilder/render-w2-wohnen-1200.webp 1200w, bilder/render-w2-wohnen.webp 2400w" sizes="100vw" alt="W2, Wohnen und Essen" loading="lazy"><figcaption>W2, Wohnen und Essen mit Zugang zum Gartensitzplatz und Treppe zum Hobbyraum</figcaption></figure>
+    <figure class="g-wide"><img src="bilder/render-w5-galerie.webp?v=2" srcset="bilder/render-w5-galerie-1200.webp 1200w, bilder/render-w5-galerie.webp?v=2 2400w" sizes="100vw" alt="Galerie W5 und W6 unter dem Dach" loading="lazy"><figcaption>W5 / W6, Galerie unter dem Dach, rund 55 m²</figcaption></figure>
+    <figure class="g-big"><img src="bilder/render-w5-bad.webp" srcset="bilder/render-w5-bad-1200.webp 1200w, bilder/render-w5-bad.webp 2000w" sizes="(min-width:900px) 64vw, 100vw" alt="Bad W5 und W6 mit Dachfenster" loading="lazy"><figcaption>W5 / W6, Bad mit Dachfenster über der Dusche</figcaption></figure>
+    <figure class="g-small"><img src="bilder/render-w2-bad.webp" srcset="bilder/render-w2-bad-1200.webp 1200w, bilder/render-w2-bad.webp 1600w" sizes="(min-width:900px) 32vw, 100vw" alt="Dusche/WC W2" loading="lazy"><figcaption>W2, Dusche/WC</figcaption></figure>
+  </div>
+</section>
 
-<div id="ablauf" style="border-top:1px solid #1a1a1a;margin:0 56px;padding:40px 0 64px;display:flex;flex-wrap:wrap;gap:24px 64px">
-<h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Kaufablauf</h2>
-<div style="flex:3 1 520px;min-width:0"><div style="border-top:1px solid #d4d4d0"><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">1. Beratung</div><div style="flex:1 1 280px">Persönliches Gespräch, Reservationsvereinbarung mit Anzahlung</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">2. Finanzierung</div><div style="flex:1 1 280px">Finanzierungsbestätigung der Bank</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">3. Beurkundung</div><div style="flex:1 1 280px">Öffentlich beurkundeter Kaufvertrag, Zahlung gemäss Vertrag</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">4. Bemusterung</div><div style="flex:1 1 280px">Auswahl der Materialien im Rahmen des Baubeschriebs</div></div><div style="display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #d4d4d0;font-size:16px;line-height:1.5"><div style="flex:0 0 190px;color:#5a5a56">5. Übergabe</div><div style="flex:1 1 280px">Restzahlung bei Eigentumsübertragung</div></div></div></div>
-</div>
+<section id="ausstattung" class="sec">
+  <div class="sec-head"><p class="kicker">Ausstattung</p><h2 class="display">Hochwertig bis ins Detail</h2></div>
+  <div class="quals">
+    <div><h3>Küchen nach Mass</h3><p>Aus der eigenen Schreinerei von Holz Ausbau, auf jeden Raum abgestimmt. Granitabdeckung, grifflose Fronten, Miele-Geräte.</p></div>
+    <div><h3>Eichenparkett</h3><p>In Wohnräumen, Zimmern, Galerie und Hobbyräumen. Keramik in den Nasszellen.</p></div>
+    <div><h3>Bäder</h3><p>Bodenebene Duschen, in den Dachwohnungen mit Dachfenster über der Dusche.</p></div>
+    <div><h3>Lift und Hobbyraum</h3><p>Personenlift vom Untergeschoss bis ins Dachgeschoss. Zu jeder Wohnung ein eigener Hobbyraum.</p></div>
+    <div><h3>Galerie unter dem Dach</h3><p>Die Maisonetten W5 und W6 öffnen sich in eine Galerie von rund 55 m² mit Dachfenstern.</p></div>
+    <div><h3>Käuferwünsche</h3><p>Je nach Baufortschritt individuell möglich. Mehr- und Minderkosten werden transparent ausgewiesen.</p></div>
+  </div>
 
-<div id="kontakt" style="background:#1a1a1a;color:#fff;padding:48px 56px 56px;display:flex;flex-wrap:wrap;gap:24px 64px">
-<h2 style="flex:1 1 220px;max-width:280px;margin:0;font-size:20px;font-weight:600;line-height:1.3">Verkauf und Beratung</h2>
-<div style="flex:3 1 520px;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:17px;line-height:1.6">
-<div style="font-weight:600">HBY Property GmbH</div><div>Architektur, Bauleitung und Verkauf</div><div>Markus Imfeld</div><div>Feldstrasse 80, 8180 Bülach</div><div>Standort: Im Augarten 44, 4147 Aesch</div>
-<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px">
-<a href="tel:+41793036555" style="display:inline-block;padding:14px 24px;background:#fff;color:#1a1a1a;text-decoration:none;font-weight:500;font-size:15px">+41 79 303 65 55</a>
-<a href="mailto:markus.imfeld@hby.ch" style="display:inline-block;padding:13px 23px;border:1px solid #fff;color:#fff;text-decoration:none;font-weight:500;font-size:15px">markus.imfeld@hby.ch</a>
-</div></div>
-</div>
+  <div class="sub" id="kueche">
+    <div class="sub-l"><h3 class="h3d">Küche</h3><p>Massgefertigte L-Küchen mit Hochschränken für Kühlschrank und Backofen, Blum-Auszügen und LED-Licht unter den Oberschränken.</p></div>
+    <div class="sub-r">
+      <dl class="spec">
+        <dt>Fronten</dt><dd>matt, grifflos; Farbe nach Bemusterung (Abbildung: Anthrazit)</dd>
+        <dt>Arbeitsplatte</dt><dd>Granit, 3 cm, geschliffen</dd>
+        <dt>Geräte</dt><dd>Miele: Kühlschrank, Backofen 60 cm, Induktion 80 cm, Flachschirmhaube, Geschirrspüler vollintegriert</dd>
+        <dt>Beschläge</dt><dd>Blum TIP-ON BLUMOTION, Auszüge LEGRABOX pure</dd>
+        <dt>Spüle / Armatur</dt><dd>BLANCO SUBLINE 500-U Silgranit, Franke mit Brause</dd>
+        <dt>Beleuchtung</dt><dd>LED-Profile unter den Oberschränken</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="gal gal-k">
+    <figure class="g-wide"><img src="bilder/render-w2-kueche.webp?v=2" srcset="bilder/render-w2-kueche-1200.webp 1200w, bilder/render-w2-kueche.webp?v=2 2400w" sizes="100vw" alt="Küche W2, Erdgeschoss" loading="lazy"><figcaption>W2, Erdgeschoss: Küche offen zum Wohn- und Essbereich</figcaption></figure>
+    <figure class="g-half"><img src="bilder/render-w5-kueche.webp" srcset="bilder/render-w5-kueche-1200.webp 1200w, bilder/render-w5-kueche.webp 2000w" sizes="(min-width:900px) 48vw, 100vw" alt="Küche W5, Dachgeschoss" loading="lazy"><figcaption>W5, Dachgeschoss</figcaption></figure>
+    <figure class="g-half"><img src="bilder/render-w6-kueche.webp" srcset="bilder/render-w6-kueche-1200.webp 1200w, bilder/render-w6-kueche.webp 2000w" sizes="(min-width:900px) 48vw, 100vw" alt="Küche W6, Dachgeschoss" loading="lazy"><figcaption>W6, Dachgeschoss (spiegelbildlich)</figcaption></figure>
+  </div>
+  <p class="minor">Küchenplanung aus der Vogelperspektive</p>
+  <div class="thirds">
+    <figure><img src="bilder/kueche-w2-design.webp" srcset="bilder/kueche-w2-design-1200.webp 1200w, bilder/kueche-w2-design.webp 2400w" sizes="(min-width:900px) 32vw, 100vw" alt="Küchenplanung W2, Vogelperspektive" loading="lazy"><figcaption>Planung W2</figcaption></figure>
+    <figure><img src="bilder/kueche-w5-design.webp" srcset="bilder/kueche-w5-design-1200.webp 1200w, bilder/kueche-w5-design.webp 2400w" sizes="(min-width:900px) 32vw, 100vw" alt="Küchenplanung W5, Vogelperspektive" loading="lazy"><figcaption>Planung W5</figcaption></figure>
+    <figure><img src="bilder/kueche-w6-design.webp" srcset="bilder/kueche-w6-design-1200.webp 1200w, bilder/kueche-w6-design.webp 2400w" sizes="(min-width:900px) 32vw, 100vw" alt="Küchenplanung W6, Vogelperspektive" loading="lazy"><figcaption>Planung W6</figcaption></figure>
+  </div>
+  <p class="note">Gerätemodelle gemäss Planungsstand; gleichwertige Nachfolgemodelle vorbehalten.</p>
 
-<div style="padding:24px 56px 32px;font-size:13px;line-height:1.6;color:#5a5a56">
-Diese Seite dient der allgemeinen Information und bildet keinen Bestandteil eines Vertrags. Pläne, Flächen, Visualisierungen und Angaben sind unverbindlich; Änderungen, Preisänderungen und Zwischenverkauf bleiben vorbehalten. Massgebend sind ausschliesslich der Kaufvertrag, der Baubeschrieb und die Begründung des Stockwerkeigentums.
-</div>
-</div>
+  <div class="sub" id="ausbau">
+    <div class="sub-l"><h3 class="h3d">Bau und Ausbau</h3><p>Massgebend ist der detaillierte Baubeschrieb als Bestandteil des Kaufvertrags.</p></div>
+    <div class="sub-r">
+      <dl class="spec">
+        <dt>Konstruktion</dt><dd>Satteldach mit Dachaufbauten und Dachflächenfenstern, Lichtschächte im UG</dd>
+        <dt>Lift</dt><dd>Personenlift vom Untergeschoss bis ins Dachgeschoss</dd>
+        <dt>Böden</dt><dd>Parkett in Wohnräumen, Zimmern, Galerie und Hobbyräumen; Keramik in Nasszellen</dd>
+        <dt>Wände / Decken</dt><dd>Abrieb, in Nasszellen Keramik; Decken Weissputz</dd>
+        <dt>Raumhöhen</dt><dd>lichte Höhe ca. 2.50 m (EG/OG), ca. 2.40 m (DG)</dd>
+        <dt>Käuferwünsche</dt><dd>Je nach Baufortschritt individuell möglich, Mehr- und Minderkosten werden transparent ausgewiesen</dd>
+      </dl>
+    </div>
+  </div>
+</section>
 
+<section id="plaene" class="sec">
+  <div class="sec-head"><p class="kicker">Pläne</p><h2 class="display">Grundrisse, Schnitt und Ansichten</h2></div>
+  <div class="plans">
+    <figure><img src="bilder/grundriss-eg.jpg" alt="Erdgeschoss mit Umgebung, W2 (1:100)" loading="lazy"><figcaption>Erdgeschoss mit Umgebung, W2</figcaption></figure>
+    <figure><img src="bilder/grundriss-dg.jpg" alt="Dachgeschoss, W5 und W6 (1:100)" loading="lazy"><figcaption>Dachgeschoss, W5 und W6</figcaption></figure>
+    <figure><img src="bilder/grundriss-galerie.jpg" alt="Galeriegeschoss, W5 und W6 (1:100)" loading="lazy"><figcaption>Galeriegeschoss, W5 und W6</figcaption></figure>
+    <figure><img src="bilder/grundriss-ug.jpg" alt="Untergeschoss, Hobbyräume W2, W5 und W6 (1:100)" loading="lazy"><figcaption>Untergeschoss, Hobbyräume W2, W5 und W6</figcaption></figure>
+    <figure><img src="bilder/schnitt.jpg" alt="Schnitt, lichte Raumhöhen ca. 2.50 m EG/OG, 2.40 m DG" loading="lazy"><figcaption>Schnitt, lichte Raumhöhen ca. 2.50 m EG/OG, 2.40 m DG</figcaption></figure>
+    <figure><img src="bilder/ansicht-2.jpg" alt="Ansicht" loading="lazy"><figcaption>Ansicht</figcaption></figure>
+  </div>
+  <div class="views">
+    <figure><img src="bilder/ansicht-1.jpg" alt="Ansicht" loading="lazy"><figcaption>Ansicht</figcaption></figure>
+    <figure><img src="bilder/ansicht-3.jpg" alt="Ansicht" loading="lazy"><figcaption>Ansicht</figcaption></figure>
+    <figure><img src="bilder/ansicht-4.jpg" alt="Ansicht" loading="lazy"><figcaption>Ansicht</figcaption></figure>
+  </div>
+  <p class="note">Grundrisse und Schnitt 1:100, Ansichten 1:200, hier nicht massstäblich dargestellt. Stand der Pläne: 28.09.2026. Zum Vergrössern auf einen Plan klicken.</p>
+</section>
+
+<section id="lage" class="sec lage">
+  <div class="sec-head"><p class="kicker">Lage</p><h2 class="display">Böckten im mittleren Ergolztal</h2></div>
+  <div class="lage-g">
+    <p class="lead">Böckten ist eine Wohngemeinde mit rund 800 Einwohnerinnen und Einwohnern zwischen Sissach und Gelterkinden im Kanton Basel-Landschaft. Ländlich gelegen, mit kurzen Wegen in die Zentren der Region.</p>
+    <ul class="lage-l">
+      <li><b>Einkauf und Schulen</b><span>Sissach und Gelterkinden in wenigen Minuten</span></li>
+      <li><b>Bahn</b><span>Bahnhöfe Sissach und Gelterkinden in der Nähe, Anschluss Richtung Basel und Olten</span></li>
+      <li><b>Auto</b><span>Rund 30 Minuten nach Basel</span></li>
+      <li><b>Naherholung</b><span>Rebberge, Wald und Ergolz vor der Haustür</span></li>
+    </ul>
+  </div>
+  <p class="addr">Hauptstrasse 58, 4461 Böckten · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hauptstrasse%2058%2C%204461%20B%C3%B6ckten" target="_blank" rel="noopener">In Karte öffnen</a></p>
+</section>
+
+<section id="kauf" class="sec">
+  <div class="sec-head"><p class="kicker">Kaufablauf</p><h2 class="display">In fünf Schritten zur eigenen Wohnung</h2></div>
+  <ol class="steps">
+    <li><span class="n">01</span><h3>Beratung</h3><p>Persönliches Gespräch, Reservationsvereinbarung mit Anzahlung.</p></li>
+    <li><span class="n">02</span><h3>Finanzierung</h3><p>Finanzierungsbestätigung der Bank.</p></li>
+    <li><span class="n">03</span><h3>Beurkundung</h3><p>Öffentlich beurkundeter Kaufvertrag, Zahlung gemäss Vertrag.</p></li>
+    <li><span class="n">04</span><h3>Bemusterung</h3><p>Auswahl der Materialien im Rahmen des Baubeschriebs.</p></li>
+    <li><span class="n">05</span><h3>Übergabe</h3><p>Restzahlung bei Eigentumsübertragung, Schlüsselübergabe.</p></li>
+  </ol>
+</section>
+
+<section class="sec partner">
+  <div class="sec-head"><p class="kicker">Beteiligte</p><h2 class="display">Planung, Bau und Ausbau aus einer Hand</h2></div>
+  <div class="partner-g">
+    <div><p class="p-role">Architektur, Bauleitung und Verkauf</p><h3>HBY Property GmbH</h3><p>Plant und realisiert das Projekt und begleitet Käuferinnen und Käufer vom ersten Gespräch bis zur Übergabe.</p></div>
+    <div><p class="p-role">Küchen und Schreinerarbeiten</p><h3>Holz Ausbau &amp; Montage GmbH</h3><p>Fertigt die Küchen nach Mass in der eigenen Schreinerei. Ausstellung in Pratteln. <a href="https://holzausbau.ch" target="_blank" rel="noopener">holzausbau.ch</a></p></div>
+  </div>
+</section>
+
+</main>
+
+<section id="kontakt" class="contact">
+  <div class="contact-in">
+    <div>
+      <p class="kicker kicker-l">Verkauf und Beratung</p>
+      <h2 class="display">Wir beraten Sie gerne persönlich.</h2>
+      <p class="c-txt">Verkaufsdokumentation, Baubeschrieb und Pläne erhalten Sie auf Anfrage. Gerne vereinbaren wir einen Termin für eine Beratung.</p>
+    </div>
+    <div class="c-card">
+      <p class="c-name">Markus Imfeld</p>
+      <p class="c-firm">HBY Property GmbH</p>
+      <a class="c-line" href="tel:+41793036555">+41 79 303 65 55</a>
+      <a class="c-line" href="mailto:markus.imfeld@hby.ch">markus.imfeld@hby.ch</a>
+      <div class="btns"><a class="btn btn-light" href="mailto:markus.imfeld@hby.ch?subject=Dokumentation%20Hauptstrasse%2058%2C%20B%C3%B6ckten&amp;body=Guten%20Tag%20Herr%20Imfeld%0A%0AIch%20interessiere%20mich%20f%C3%BCr%20die%20Eigentumswohnungen%20an%20der%20Hauptstrasse%2058%20in%20B%C3%B6ckten%20und%20bitte%20um%20die%20Verkaufsdokumentation.%0A%0AName%3A%0ATelefon%3A%0AWohnung%20(W2%2C%20W5%2C%20W6)%3A%0A%0AFreundliche%20Gr%C3%BCsse">Dokumentation anfragen</a><a class="btn btn-ghost" href="tel:+41793036555">Anrufen</a></div>
+      <p class="c-addr">Feldstrasse 80, 8180 Bülach<br>Standort Region Basel: Im Augarten 44, 4147 Aesch</p>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <p>Diese Seite dient der allgemeinen Information und bildet keinen Bestandteil eines Vertrags. Pläne, Flächen, Visualisierungen und Angaben sind unverbindlich; Möblierung und Dekoration sind nicht im Kaufpreis enthalten. Änderungen, Preisänderungen und Zwischenverkauf bleiben vorbehalten. Massgebend sind ausschliesslich der Kaufvertrag, der Baubeschrieb und die Begründung des Stockwerkeigentums.</p>
+  <div class="ftr-b"><span>© 2026 HBY Property GmbH</span><span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></div>
+</footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><button class="x" aria-label="Schliessen">&times;</button><button class="pv" aria-label="Vorheriges Bild">&#8249;</button><img alt=""><div class="cap"></div><div class="cnt"></div><button class="nx" aria-label="Nächstes Bild">&#8250;</button></div>
 <script>
 (function(){
-var imgs=[].slice.call(document.querySelectorAll('img[src^="bilder/"]'));
+var h=document.querySelector('.hdr'),mb=document.querySelector('.menu');
+function sc(){h.classList.toggle('solid',window.scrollY>40||document.body.classList.contains('nav-on'));}
+window.addEventListener('scroll',sc,{passive:true});sc();
+mb.addEventListener('click',function(){var on=document.body.classList.toggle('nav-on');mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Menü schliessen':'Menü öffnen');sc();});
+document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-on');mb.setAttribute('aria-expanded','false');sc();});});
+
+var all=[].slice.call(document.querySelectorAll('main img, .hero-img')),list=[],idx=[];
+all.forEach(function(el){var s=el.getAttribute('src');var k=list.indexOf(s);if(k<0){list.push(s);k=list.length-1;idx[k]=el;}el.dataset.k=k;});
 var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.cap'),cnt=lb.querySelector('.cnt'),i=0,sx=null;
 function txt(el){var f=el.closest('figure');var c=f&&f.querySelector('figcaption');return c?c.textContent:el.alt;}
-function show(n){i=(n+imgs.length)%imgs.length;var el=imgs[i];im.src=el.getAttribute('src');im.alt=el.alt;cap.textContent=txt(el);cnt.textContent=(i+1)+' / '+imgs.length;}
+function show(n){i=(n+list.length)%list.length;var el=idx[i];im.src=list[i];im.alt=el.alt;cap.textContent=txt(el);cnt.textContent=(i+1)+' / '+list.length;}
 function open(n){show(n);lb.classList.add('on');document.body.style.overflow='hidden';}
 function close(){lb.classList.remove('on');document.body.style.overflow='';}
-imgs.forEach(function(el,n){el.classList.add('lb-zoom');el.setAttribute('tabindex','0');el.addEventListener('click',function(){open(n);});el.addEventListener('keydown',function(e){if(e.key==='Enter')open(n);});});
+all.forEach(function(el){if(el.classList.contains('nolb'))return;el.classList.add('lb-zoom');el.setAttribute('tabindex','0');el.addEventListener('click',function(){open(+el.dataset.k);});el.addEventListener('keydown',function(e){if(e.key==='Enter')open(+el.dataset.k);});});
 lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(i-1);};lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(i+1);};
 lb.addEventListener('click',function(e){if(e.target===lb)close();});
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
