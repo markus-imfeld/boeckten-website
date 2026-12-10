@@ -62,6 +62,13 @@
   <figure class="intro-img"><img src="bilder/render-eingang.webp" srcset="bilder/render-eingang-1200.webp 1200w, bilder/render-eingang.webp 2400w" sizes="(min-width:1000px) 55vw, 100vw" alt="Eingangsseite des Mehrfamilienhauses mit Hauseingang" loading="lazy"><figcaption>Eingangsseite</figcaption></figure>
 </section>
 
+<section id="film" class="sec film">
+  <div class="sec-head"><p class="kicker">Rundgang</p><h2 class="display">Das Haus im Film</h2></div>
+  <figure class="film-box">
+    <video class="nolb" src="film/hauptstrasse58-film.mp4" poster="film/hauptstrasse58-film-poster.webp" muted loop playsinline controls preload="none" aria-label="Film: Rundgang um das Mehrfamilienhaus Hauptstrasse 58 und durch die Wohnungen"></video>
+  </figure>
+</section>
+
 <section id="wohnungen" class="sec">
   <div class="sec-head"><p class="kicker">Kauf und Miete</p><h2 class="display">Die Wohnungen</h2></div>
   <div class="units">
@@ -294,6 +301,11 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
 lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(d<0?i+1:i-1);sx=null;});
 })();
+</script>
+<script>
+(function(){var v=document.querySelector('#film video');if(!v||!('IntersectionObserver' in window))return;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:.35}).observe(v);})();
 </script>
 </body>
 </html>
