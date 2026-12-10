@@ -155,6 +155,12 @@ h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.6vw,68px);lin
 .partner-g h3{font-family:var(--serif);font-size:30px;margin:12px 0 14px}
 .partner-g p:last-child{font-size:15px;color:#3c3b37;max-width:520px}
 .partner-g a{text-underline-offset:4px}
+.person{margin:clamp(20px,2.4vw,36px) 0 0;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end;background:var(--stone);padding:clamp(28px,3vw,44px)}
+.person img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.person h3{font-family:var(--serif);font-size:30px;margin:12px 0 4px}
+.person-t{font-size:14px;color:var(--mute);margin-bottom:18px}
+.person figcaption p:last-child{font-size:15px;color:#3c3b37;max-width:520px}
+@media (max-width:760px){.person{grid-template-columns:1fr}.person img{max-width:420px}}
 
 /* Contact */
 .contact{margin-top:clamp(80px,11vw,150px);background:var(--ink);color:#fff}
