@@ -118,6 +118,8 @@ h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4.6vw,68px);lin
 .quals div:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
 .quals h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin-bottom:10px}
 .quals p{font-size:15px;color:#3c3b37}
+.q-more{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--ink);text-underline-offset:4px}
+.q-more::after{content:" \2193"}
 .sub{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);margin-top:clamp(64px,8vw,112px)}
 .h3d{font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);line-height:1.1;margin-bottom:16px}
 .sub-l p{font-size:16px;color:#3c3b37;max-width:420px}
