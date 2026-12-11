@@ -102,7 +102,8 @@ figure{margin:0}
 .stack-fl{align-self:center;padding-right:var(--space-md);font-size:var(--text-xs);color:var(--color-muted);text-align:right}
 .stack-u{display:flex;flex-direction:column;gap:var(--space-3xs);padding:var(--space-md) var(--space-lg);min-height:104px;text-decoration:none;border-left:1px solid var(--color-ink);font-size:var(--text-sm);transition:background-color var(--dur-short) var(--ease-out)}
 .stack-u:last-child{border-right:1px solid var(--color-ink)}
-.stack-u b{font-family:var(--font-display);font-weight:400;font-size:var(--text-2xl);line-height:1}
+.stack-u b{font-family:var(--font-display);font-weight:400;font-size:var(--text-xl);line-height:1.1;hyphens:manual}
+.stack-n{margin-top:var(--space-2xs);font-size:var(--text-xs);letter-spacing:.08em;color:var(--color-muted)!important}
 .stack-u span{color:var(--color-ink-2)}
 .stack-s{margin-top:auto;font-weight:500}
 .stack-u.is-free{background:var(--color-free)}
