@@ -5,6 +5,7 @@
 /* Hallmark · waive 58 · redesign keeps every fact · the owner's sales copy, specs and legal notes stay as found */
 @import url("./tokens.css");
 @import url("./base.css");
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 @font-face{font-family:'Newsreader';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/newsreader-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format('woff2')}
@@ -271,7 +272,9 @@ a.stack-u:active{background:var(--color-ink-2)}
   .stack-roof{margin-left:0;height:48px}
   .stack-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .stack-fl{grid-column:1 / -1;text-align:left;padding:var(--space-xs) 0}
-  .stack-u{padding:var(--space-sm);min-height:96px}
+  .stack-u{padding:var(--space-sm);min-height:96px;min-width:0}
+  .stack-u b{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  .stack-u span{overflow-wrap:anywhere}
   .stack-u:first-of-type{border-left:1px solid var(--color-ink)}
   .stack-ug .stack-u{grid-column:1 / -1}
   .units,.quals,.thirds,.partner-g,.steps{grid-template-columns:minmax(0,1fr)}
@@ -282,4 +285,10 @@ a.stack-u:active{background:var(--color-ink-2)}
   .facts dd{font-size:var(--text-lg)}
   .ftr-b{flex-direction:column}
   #lb{grid-template-columns:48px minmax(0,1fr) 48px;padding:var(--space-xs)}
+}
+@media (max-width:30rem){
+  .stack-row{grid-template-columns:minmax(0,1fr)}
+  .stack-u{min-height:0;border-right:1px solid var(--color-ink)}
+  .stack-u+.stack-u{border-top:1px solid var(--color-ink)}
+  .stack-ug .stack-u{min-height:64px}
 }
