@@ -12,6 +12,17 @@
 <link rel="preload" href="../fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="aussen.webp" as="image">
 <link rel="stylesheet" href="../site.css?v=20261213a">
+<style>
+@media (max-width:700px){
+  .hdr{position:static;background:var(--color-paper);color:var(--color-ink)}
+  .hdr:not(.solid) .brand-o{color:var(--color-ink)}
+  .hero{min-height:0;display:block}
+  .hero::after{display:none}
+  .hero-img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/10;object-position:center 40%!important}
+  .hero-tag{top:calc(100vw*10/16 - 28px);bottom:auto}
+  .hero-in{padding:var(--space-lg) var(--gutter) 40px}
+}
+</style>
 </head>
 <body>
 
