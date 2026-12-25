@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hauptstrasse 58, Böckten – Scroll-Testversion</title>
-<meta name="claude:search" content="Scroll-Testversion der Verkaufsseite für das Mehrfamilienhaus Hauptstrasse 58 in Böckten BL. Beim Scrollen fährt eine Kamera durchs Haus, vom Gartensitzplatz über Erdgeschoss und Obergeschoss bis auf die Galerie unter dem Dach; zu jedem Geschoss erscheint eine Karte mit Flaechen und Preis. Darunter Wohnungsuebersicht, Kuechenvarianten als seitliche Bildreihe, Schnitt und Kontakt. Dunkle, filmische Immobilien-Landingpage."">
+<meta name="claude:search" content="Scroll-Testversion der Verkaufsseite für das Mehrfamilienhaus Hauptstrasse 58 in Böckten BL. Beim Scrollen fährt eine Kamera durchs Haus, vom Gartensitzplatz über Erdgeschoss und Obergeschoss bis auf die Galerie unter dem Dach; zu jedem Geschoss erscheint eine Karte mit Flaechen und Preis. Darunter das Geschoss-Schema mit allen sechs Wohnungen, die Wohnungen im Verkauf, Kuechenvarianten als seitliche Bildreihe, Schnitt und Kontakt. Dunkle, filmische Immobilien-Landingpage."">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Testversion der Verkaufsseite Hauptstrasse 58, Böckten: die Kamerafahrt durchs Haus wird mit dem Scrollen gesteuert.">
 <meta name="theme-color" content="#07080b">
@@ -118,6 +118,45 @@ html.js .rev.in{opacity:1;transform:none}
 .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .tag.free{color:var(--accent);border-color:rgba(194,160,106,.45)}
 .note{margin-top:28px;font-size:13px;color:var(--faint);max-width:70ch}
+.sub-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,234,225,.56);font-weight:500;margin:0 0 20px}
+.unit[id]{scroll-margin-top:88px}
+
+/* ---------- wohnungs-schema ---------- */
+.stack{max-width:1000px;margin:0 0 clamp(48px,6vw,84px)}
+.stack-roof{margin-left:176px;height:clamp(44px,5vw,74px)}
+.stack-roof svg{display:block;width:100%;height:100%}
+.stack-roof path{fill:none;stroke:rgba(239,234,225,.32);stroke-width:1}
+.stack-row{display:grid;grid-template-columns:176px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.stack-fl{align-self:center;padding-right:22px;font-size:12px;line-height:1.35;color:var(--faint);text-align:right}
+.stack-u{display:flex;flex-direction:column;gap:3px;padding:18px 20px 16px;min-height:112px;text-decoration:none;border-left:1px solid var(--line);font-size:13.5px;transition:background .35s var(--ease)}
+.stack-u:last-child{border-right:1px solid var(--line)}
+.stack-u b{font-family:'News',Georgia,serif;font-weight:300;font-size:1.26rem;line-height:1.12;letter-spacing:-.02em;margin-bottom:2px}
+.stack-u>span{color:var(--muted)}
+.stack-s{margin-top:auto;padding-top:10px;font-weight:500}
+.stack-n{margin-top:7px;font-size:11px;letter-spacing:.14em;color:var(--faint)!important}
+.stack-u.is-free{background:rgba(194,160,106,.1)}
+.stack-u.is-free .stack-s{color:var(--accent)}
+.stack-u.is-rent{background:rgba(239,234,225,.045)}
+.stack-u.is-gone{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(239,234,225,.055) 7px 8px)}
+.stack-u.is-gone b,.stack-u.is-gone>span{color:var(--faint)}
+a.stack-u:hover{background:rgba(194,160,106,.2)}
+.stack-ug .stack-u{grid-column:2 / span 2;min-height:62px;justify-content:center;background:var(--ink3);border-right:1px solid var(--line)}
+.stack-ug .stack-u>span{color:var(--muted)}
+@media(max-width:860px){
+  .stack-roof{margin-left:0;height:44px}
+  .stack-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stack-fl{grid-column:1 / -1;text-align:left;padding:12px 0 6px}
+  .stack-u{padding:15px;min-height:104px}
+  .stack-u b{overflow-wrap:break-word}
+  .stack-u:first-of-type{border-left:1px solid var(--line)}
+  .stack-ug .stack-u{grid-column:1 / -1}
+}
+@media(max-width:560px){
+  .stack-row{grid-template-columns:minmax(0,1fr)}
+  .stack-u{min-height:0;border-right:1px solid var(--line)}
+  .stack-u+.stack-u{border-top:1px solid var(--line)}
+  .stack-ug .stack-u{min-height:62px}
+}
 
 /* reel */
 .reel{position:relative;height:330svh}
@@ -191,7 +230,7 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
       <h1>Vom Gartensitzplatz<br>bis unters <span class="serif">Dach</span></h1>
       <p>Sechs Wohnungen auf drei Geschossen, zum Kauf und zur Miete. Scrollen fährt die Kamera durchs Haus – Geschoss für Geschoss bis auf die Galerie.</p>
       <div class="hero-meta">
-        <div><b class="tnum">3</b>Wohnungen im Verkauf</div>
+        <div><b class="tnum">4</b>Wohnungen im Verkauf</div>
         <div><b class="tnum">112–155 m²</b>Wohnfläche</div>
         <div><b class="tnum">ab CHF 900'000</b>Verkaufspreis</div>
       </div>
@@ -220,13 +259,52 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
 <section class="band" id="wohnungen">
   <div class="wrap">
     <div class="head rev">
-      <p class="lbl">Im Verkauf</p>
-      <h2>Drei Wohnungen, <span class="serif">frei wählbar</span> im Ausbau</h2>
-      <p>Eine 4½-Zimmer-Wohnung im 1. Obergeschoss und die beiden Dach-Maisonetten mit Galerie. Eichenparkett oder Keramikplatten, Küchen nach Mass aus der eigenen Schreinerei.</p>
+      <p class="lbl">Die Wohnungen</p>
+      <h2>Sechs Wohnungen, <span class="serif">vier im Verkauf</span></h2>
+      <p>Zwei Gartenwohnungen im Erdgeschoss, zwei Etagenwohnungen im 1. Obergeschoss, zwei Maisonetten unter dem Dach. Zu jeder Wohnung gehört ein Hobbyraum im Untergeschoss.</p>
     </div>
 
+    <figure class="stack rev" aria-label="Übersicht der Wohnungen nach Geschoss">
+      <div class="stack-roof" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 L50 0 L100 10" vector-effect="non-scaling-stroke"/></svg></div>
+      <div class="stack-row">
+        <span class="stack-fl">Dachgeschoss mit Galerie</span>
+        <a class="stack-u is-free" href="#w5"><b>Maisonette-Dachwohnung mit Galerie</b><span>154.5&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1'240'000</span><span class="stack-n">W5</span></a>
+        <a class="stack-u is-free" href="#w6"><b>Maisonette-Dachwohnung mit Galerie</b><span>155.0&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1'240'000</span><span class="stack-n">W6</span></a>
+      </div>
+      <div class="stack-row">
+        <span class="stack-fl">1. Obergeschoss</span>
+        <span class="stack-u is-rent"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">zu vermieten</span><span class="stack-n">W3</span></span>
+        <a class="stack-u is-free" href="#w4"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">Kauf oder Miete, CHF&nbsp;900'000</span><span class="stack-n">W4</span></a>
+      </div>
+      <div class="stack-row">
+        <span class="stack-fl">Erdgeschoss</span>
+        <a class="stack-u is-free" href="#w1"><b>Gartenwohnung mit Sitzplatz</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">im Verkauf, Preis auf Anfrage</span><span class="stack-n">W1</span></a>
+        <span class="stack-u is-gone"><b>Gartenwohnung mit Sitzplatz</b><span>4½ Zimmer, 112.1&nbsp;m²</span><span class="stack-s">verkauft</span><span class="stack-n">W2</span></span>
+      </div>
+      <div class="stack-row stack-ug">
+        <span class="stack-fl">Untergeschoss</span>
+        <span class="stack-u is-base"><span>Zu jeder Wohnung ein Hobbyraum, Personenlift bis ins Dachgeschoss</span></span>
+      </div>
+    </figure>
+
+    <h3 class="sub-h rev">Im Verkauf</h3>
+
     <div class="grid">
-      <article class="unit rev">
+      <article class="unit rev" id="w1">
+        <div class="ph"><img src="bilder/render-w2-uebersicht-1200.webp" alt="Gartenwohnung im Erdgeschoss mit Zugang zum Sitzplatz" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
+        <div class="bd">
+          <h3>W1 · Erdgeschoss</h3>
+          <p class="sub">4½-Zimmer-Gartenwohnung</p>
+          <dl>
+            <dt>Wohnfläche</dt><dd class="tnum">112 m²</dd>
+            <dt>Aussenraum</dt><dd class="tnum">Gartensitzplatz ca. 20 m²</dd>
+            <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
+          </dl>
+          <div class="pr"><b>Preis auf Anfrage</b><span class="tag free">im Verkauf</span></div>
+        </div>
+      </article>
+
+      <article class="unit rev" id="w4">
         <div class="ph"><img src="bilder/render-w4-wohnen-1200.webp" alt="W4, Wohnen und Essen mit Zugang zum Balkon" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
         <div class="bd">
           <h3>W4 · 1. Obergeschoss</h3>
@@ -234,13 +312,13 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
           <dl>
             <dt>Wohnfläche</dt><dd class="tnum">112 m²</dd>
             <dt>Aussenraum</dt><dd class="tnum">Balkon ca. 12 m²</dd>
-            <dt>Hobbyraum UG</dt><dd>keiner</dd>
+            <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
           </dl>
           <div class="pr"><b class="tnum">CHF 900'000</b><span class="tag free">Kauf oder Miete</span></div>
         </div>
       </article>
 
-      <article class="unit rev">
+      <article class="unit rev" id="w5">
         <div class="ph"><img src="bilder/render-w5-wohnen-blau-1200.webp" alt="W5, Dach-Maisonette mit Küche in Dunkelblau" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
         <div class="bd">
           <h3>W5 · Dachgeschoss</h3>
@@ -254,7 +332,7 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
         </div>
       </article>
 
-      <article class="unit rev">
+      <article class="unit rev" id="w6">
         <div class="ph"><img src="bilder/render-w6-wohnen-salbei-1200.webp" alt="W6, Dach-Maisonette, Variante mit Keramikplatten" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
         <div class="bd">
           <h3>W6 · Dachgeschoss</h3>
@@ -269,7 +347,7 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
       </article>
     </div>
 
-    <p class="note rev">Das Haus umfasst sechs Wohnungen. W3 im 1. Obergeschoss wird vermietet (112 m², Mietzins auf Anfrage), W2 im Erdgeschoss ist verkauft, W1 im Erdgeschoss vermietet. Erdgeschoss und 1. Obergeschoss sind gleich aufgebaut, W5 und W6 spiegelbildlich. Wohnfläche bei W5 und W6 inklusive Galerie (ca. 55 m²); Flächenangaben ca., massgebend sind Begründungsakt und Kaufvertrag.</p>
+    <p class="note rev">Das Haus umfasst sechs Wohnungen. W3 im 1. Obergeschoss wird vermietet (112 m², Mietzins auf Anfrage), W2 im Erdgeschoss ist verkauft. Erdgeschoss und 1. Obergeschoss sind gleich aufgebaut, W5 und W6 spiegelbildlich. Zu jeder Wohnung gehört ein Hobbyraum im Untergeschoss. Wohnfläche bei W5 und W6 inklusive Galerie (ca. 55 m²); Flächenangaben ca., massgebend sind Begründungsakt und Kaufvertrag.</p>
   </div>
 </section>
 
@@ -306,6 +384,7 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
           <dt>Küche</dt><dd>Nach Mass, Granitabdeckung</dd>
           <dt>Geräte</dt><dd>Miele</dd>
           <dt>Bäder</dt><dd>Bodenebene Duschen</dd>
+          <dt>Hobbyraum</dt><dd>Zu jeder Wohnung einer im UG</dd>
           <dt>Erschliessung</dt><dd>Personenlift UG bis DG</dd>
           <dt>Velo</dt><dd>5 Veloparkplätze</dd>
           <dt>Architektur und Bauleitung</dt><dd>HBY Property</dd>
@@ -391,9 +470,9 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
   ];
   var CARDS=[
     null,
-    {t:'Eingang und Umgebung',s:'Gemeinschaft',d:[['Veloparkplätze','5'],['Hobbyräume','Untergeschoss'],['Lift','UG bis DG']],p:''},
-    {t:'Erdgeschoss',s:'W1 und W2',d:[['Wohnfläche','112 m²'],['Gartensitzplatz','ca. 20 m²'],['Status','vermietet / verkauft']],p:''},
-    {t:'W4 · 1. Obergeschoss',s:'Kauf oder Miete',d:[['Wohnfläche','112 m²'],['Balkon','ca. 12 m²'],['Zimmer','4½']],p:'CHF 900\u2019000'},
+    {t:'Eingang und Umgebung',s:'Gemeinschaft',d:[['Veloparkplätze','5'],['Hobbyraum','zu jeder Wohnung'],['Lift','UG bis DG']],p:''},
+    {t:'W1 · Erdgeschoss',s:'im Verkauf',d:[['Wohnfläche','112 m²'],['Gartensitzplatz','ca. 20 m²'],['Hobbyraum UG','vorhanden']],p:'Preis auf Anfrage'},
+    {t:'W4 · 1. Obergeschoss',s:'Kauf oder Miete',d:[['Wohnfläche','112 m²'],['Balkon','ca. 12 m²'],['Hobbyraum UG','vorhanden']],p:'CHF 900\u2019000'},
     {t:'W5 · Dachgeschoss',s:'verfügbar',d:[['Wohnfläche','154.5 m²'],['Dachbalkon','27.96 m²'],['Hobbyraum UG','18.65 m²']],p:'CHF 1\u2019240\u2019000'},
     {t:'Galerie',s:'W5 und W6',d:[['Galeriefläche','rund 55 m²'],['W5 total','154.5 m²'],['W6 total','155.0 m²']],p:'je CHF 1\u2019240\u2019000'}
   ];
