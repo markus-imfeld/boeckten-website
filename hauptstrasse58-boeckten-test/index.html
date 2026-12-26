@@ -211,7 +211,16 @@ a.stack-u:hover{background:rgba(194,160,106,.2)}
 .unit .ask:hover{border-color:var(--accent)}
 .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .tag.free{color:var(--accent);border-color:rgba(194,160,106,.45)}
-.unit.sold{opacity:.68}
+.unit.sold{opacity:.92}
+.stamp{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%) rotate(-9deg);
+  font-size:clamp(15px,2.6vw,21px);line-height:1;letter-spacing:.3em;font-weight:500;text-transform:uppercase;
+  color:#ff6459;border:2px solid #ff6459;border-radius:3px;padding:9px 14px 9px 21px;margin:0;
+  background:rgba(96,14,10,.34);box-shadow:0 2px 12px rgba(0,0,0,.4);text-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none}
+.tag.sold{color:#ff6459;border-color:rgba(255,100,89,.45)}
+.soldtx{color:#ff6459;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+.stack-sold{margin-top:auto;align-self:flex-start;padding:4px 10px;border:1px solid rgba(255,100,89,.55);border-radius:2px;
+  color:#ff6459;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transform:rotate(-2deg);
+  background:rgba(96,14,10,.22)}
 
 /* ---------- film ---------- */
 .filmbox{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000}
@@ -405,7 +414,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
       <div class="hero-meta">
         <div><b class="tnum">4</b>Wohnungen im Verkauf</div>
         <div><b class="tnum">112–155 m²</b>Wohnfläche</div>
-        <div><b class="tnum">ab CHF 900’000</b>Verkaufspreis</div>
+        <div><b class="tnum">ab CHF 990’000</b>Verkaufspreis</div>
       </div>
     </div>
 
@@ -443,18 +452,18 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
       <div class="stack-roof" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 L50 0 L100 10" vector-effect="non-scaling-stroke"/></svg></div>
       <div class="stack-row">
         <span class="stack-fl">Dachgeschoss mit Galerie</span>
-        <a class="stack-u is-free" href="#w5"><b>Maisonette-Dachwohnung mit Galerie</b><span>154.5&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1’240’000</span><span class="stack-n">W5</span></a>
-        <a class="stack-u is-free" href="#w6"><b>Maisonette-Dachwohnung mit Galerie</b><span>155.0&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1’240’000</span><span class="stack-n">W6</span></a>
+        <a class="stack-u is-free" href="#w5"><b>Maisonette-Dachwohnung mit Galerie</b><span>154.5&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1’390’000</span><span class="stack-n">W5</span></a>
+        <a class="stack-u is-free" href="#w6"><b>Maisonette-Dachwohnung mit Galerie</b><span>155.0&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1’390’000</span><span class="stack-n">W6</span></a>
       </div>
       <div class="stack-row">
         <span class="stack-fl">1. Obergeschoss</span>
         <a class="stack-u is-rent" href="#w3"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">zu vermieten</span><span class="stack-n">W3</span></a>
-        <a class="stack-u is-free" href="#w4"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">Kauf oder Miete, CHF&nbsp;900’000</span><span class="stack-n">W4</span></a>
+        <a class="stack-u is-free" href="#w4"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">Kauf oder Miete, CHF&nbsp;990’000</span><span class="stack-n">W4</span></a>
       </div>
       <div class="stack-row">
         <span class="stack-fl">Erdgeschoss</span>
-        <a class="stack-u is-free" href="#w1"><b>Gartenwohnung mit Sitzplatz</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">im Verkauf, Preis auf Anfrage</span><span class="stack-n">W1</span></a>
-        <span class="stack-u is-gone"><b>Gartenwohnung mit Sitzplatz</b><span>4½ Zimmer, 112.1&nbsp;m²</span><span class="stack-s">verkauft</span><span class="stack-n">W2</span></span>
+        <a class="stack-u is-free" href="#w1"><b>Gartenwohnung mit Sitzplatz</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">im Verkauf, CHF&nbsp;1’030’000</span><span class="stack-n">W1</span></a>
+        <span class="stack-u is-gone"><b>Gartenwohnung mit Sitzplatz</b><span>4½ Zimmer, 112.1&nbsp;m²</span><span class="stack-sold">Verkauft</span><span class="stack-n">W2</span></span>
       </div>
       <div class="stack-row stack-ug">
         <span class="stack-fl">Untergeschoss</span>
@@ -484,7 +493,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
             <dt>Aussenraum</dt><dd class="tnum">Gartensitzplatz ca. 20 m²</dd>
             <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
           </dl>
-          <div class="pr"><b>Preis auf Anfrage</b><span class="tag free">im Verkauf</span></div>
+          <div class="pr"><b class="tnum">CHF 1’030’000</b><span class="tag free">im Verkauf</span></div>
           <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W1%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W1</a>
         </div>
       </article>
@@ -502,7 +511,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
             <dt>Aussenraum</dt><dd class="tnum">Balkon ca. 12 m²</dd>
             <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
           </dl>
-          <div class="pr"><b class="tnum">CHF 900’000</b><span class="tag free">Kauf oder Miete</span></div>
+          <div class="pr"><b class="tnum">CHF 990’000</b><span class="tag free">Kauf oder Miete</span></div>
           <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W4%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W4</a>
         </div>
       </article>
@@ -520,7 +529,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
             <dt>Dachbalkon</dt><dd class="tnum">27.96 m²</dd>
             <dt>Hobbyraum UG</dt><dd class="tnum">18.65 m²</dd>
           </dl>
-          <div class="pr"><b class="tnum">CHF 1’240’000</b><span class="tag free">verfügbar</span></div>
+          <div class="pr"><b class="tnum">CHF 1’390’000</b><span class="tag free">verfügbar</span></div>
           <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W5%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W5</a>
         </div>
       </article>
@@ -538,7 +547,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
             <dt>Dachbalkon</dt><dd class="tnum">27.96 m²</dd>
             <dt>Hobbyraum UG</dt><dd class="tnum">16.84 m²</dd>
           </dl>
-          <div class="pr"><b class="tnum">CHF 1’240’000</b><span class="tag free">verfügbar</span></div>
+          <div class="pr"><b class="tnum">CHF 1’390’000</b><span class="tag free">verfügbar</span></div>
           <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W6%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W6</a>
         </div>
       </article>
@@ -564,6 +573,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
       <article class="unit rev sold" id="w2" data-cat="">
         <button class="ph" type="button" data-full="bilder/render-w2-wohnen.webp" data-cap="W2 · Gartenwohnung im Erdgeschoss, verkauft (Bildbeispiel)" aria-label="Bild von W2 vergrössern">
           <img src="bilder/render-w2-wohnen-1200.webp" alt="W2, Gartenwohnung im Erdgeschoss" loading="lazy" decoding="async">
+          <span class="stamp">Verkauft</span>
           <span class="bsp">Bildbeispiel</span>
         </button>
         <div class="bd">
@@ -574,7 +584,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
             <dt>Aussenraum</dt><dd class="tnum">Gartensitzplatz ca. 20 m²</dd>
             <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
           </dl>
-          <div class="pr"><b>—</b><span class="tag">verkauft</span></div>
+          <div class="pr"><b class="soldtx">Verkauft</b><span class="tag sold">nicht mehr verfügbar</span></div>
         </div>
       </article>
 
@@ -758,11 +768,12 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
       <div class="calc-grid">
         <div>
           <div class="field">
-            <label for="ca-obj">Wohnung <b id="ca-objv">W5 · CHF 1’240’000</b></label>
+            <label for="ca-obj">Wohnung <b id="ca-objv">W5 · CHF 1’390’000</b></label>
             <select id="ca-obj">
-              <option value="1240000" data-n="W5 · Dach-Maisonette">W5 · Dach-Maisonette · CHF 1’240’000</option>
-              <option value="1240000" data-n="W6 · Dach-Maisonette">W6 · Dach-Maisonette · CHF 1’240’000</option>
-              <option value="900000" data-n="W4 · Etagenwohnung">W4 · Etagenwohnung · CHF 900’000</option>
+              <option value="1390000" data-n="W5 · Dach-Maisonette">W5 · Dach-Maisonette · CHF 1’390’000</option>
+              <option value="1390000" data-n="W6 · Dach-Maisonette">W6 · Dach-Maisonette · CHF 1’390’000</option>
+              <option value="1030000" data-n="W1 · Gartenwohnung">W1 · Gartenwohnung · CHF 1’030’000</option>
+              <option value="990000" data-n="W4 · Etagenwohnung">W4 · Etagenwohnung · CHF 990’000</option>
               <option value="0" data-n="Eigener Betrag">Eigener Betrag</option>
             </select>
           </div>
@@ -771,7 +782,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
             <input type="number" id="ca-own" value="1000000" min="100000" max="9000000" step="10000">
           </div>
           <div class="field">
-            <label for="ca-ek">Eigenmittel <b><span id="ca-ekp">20</span> % · <span id="ca-ekv" class="tnum">CHF 248’000</span></b></label>
+            <label for="ca-ek">Eigenmittel <b><span id="ca-ekp">20</span> % · <span id="ca-ekv" class="tnum">CHF 278’000</span></b></label>
             <input type="range" id="ca-ek" min="20" max="60" step="1" value="20">
           </div>
           <div class="field">
@@ -907,10 +918,10 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
   var CARDS=[
     null,
     {t:'Eingang und Umgebung',s:'Gemeinschaft',d:[['Veloparkplätze','5'],['Hobbyraum','zu jeder Wohnung'],['Lift','UG bis DG']],p:'',a:'#ausstattung',al:'Ausstattung'},
-    {t:'W1 · Erdgeschoss',s:'im Verkauf',d:[['Wohnfläche','112 m²'],['Gartensitzplatz','ca. 20 m²'],['Hobbyraum UG','vorhanden']],p:'Preis auf Anfrage',a:'#w1',al:'Details'},
-    {t:'W4 · 1. Obergeschoss',s:'Kauf oder Miete',d:[['Wohnfläche','112 m²'],['Balkon','ca. 12 m²'],['Hobbyraum UG','vorhanden']],p:'CHF 900\u2019000',a:'#w4',al:'Details'},
-    {t:'W5 · Dachgeschoss',s:'verfügbar',d:[['Wohnfläche','154.5 m²'],['Dachbalkon','27.96 m²'],['Hobbyraum UG','18.65 m²']],p:'CHF 1\u2019240\u2019000',a:'#w5',al:'Details'},
-    {t:'Galerie',s:'W5 und W6',d:[['Galeriefläche','rund 55 m²'],['W5 total','154.5 m²'],['W6 total','155.0 m²']],p:'je CHF 1\u2019240\u2019000',a:'#w5',al:'Details'}
+    {t:'W1 · Erdgeschoss',s:'im Verkauf',d:[['Wohnfläche','112 m²'],['Gartensitzplatz','ca. 20 m²'],['Hobbyraum UG','vorhanden']],p:'CHF 1\u2019030\u2019000',a:'#w1',al:'Details'},
+    {t:'W4 · 1. Obergeschoss',s:'Kauf oder Miete',d:[['Wohnfläche','112 m²'],['Balkon','ca. 12 m²'],['Hobbyraum UG','vorhanden']],p:'CHF 990\u2019000',a:'#w4',al:'Details'},
+    {t:'W5 · Dachgeschoss',s:'verfügbar',d:[['Wohnfläche','154.5 m²'],['Dachbalkon','27.96 m²'],['Hobbyraum UG','18.65 m²']],p:'CHF 1\u2019390\u2019000',a:'#w5',al:'Details'},
+    {t:'Galerie',s:'W5 und W6',d:[['Galeriefläche','rund 55 m²'],['W5 total','154.5 m²'],['W6 total','155.0 m²']],p:'je CHF 1\u2019390\u2019000',a:'#w5',al:'Details'}
   ];
 
   var stage=$('fahrt');
