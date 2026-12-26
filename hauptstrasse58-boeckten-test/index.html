@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hauptstrasse 58, Böckten – Scroll-Testversion</title>
-<meta name="claude:search" content="Scroll-Testversion der Verkaufsseite für das Mehrfamilienhaus Hauptstrasse 58 in Böckten BL. Beim Scrollen fährt eine Kamera durchs Haus, vom Gartensitzplatz über Erdgeschoss und Obergeschoss bis auf die Galerie unter dem Dach; zu jedem Geschoss erscheint eine Karte mit Flaechen und Preis. Darunter das Geschoss-Schema mit allen sechs Wohnungen, die Wohnungen im Verkauf, Kuechenvarianten als seitliche Bildreihe, Schnitt und Kontakt. Dunkle, filmische Immobilien-Landingpage."">
+<title>Hauptstrasse 58, Böckten – Sechs Wohnungen im Ergolztal</title>
+<meta name="claude:search" content="Scroll-Testversion der Verkaufsseite für das Mehrfamilienhaus Hauptstrasse 58 in Böckten BL. Beim Scrollen fährt eine Kamera durchs Haus, vom Gartensitzplatz über Erdgeschoss und Obergeschoss bis auf die Galerie; zu jedem Geschoss erscheint eine Karte mit Flaechen und Preis. Dazu Geschoss-Schema, alle sechs Wohnungen mit Filter, Film, Ausstattung, Kuechenreihe, Grundriss-Viewer mit Zoom, Lage Boeckten, Kaufablauf mit Finanzierungs-Richtwert, Team und Kontakt. Dunkle, filmische Immobilien-Landingpage.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Testversion der Verkaufsseite Hauptstrasse 58, Böckten: die Kamerafahrt durchs Haus wird mit dem Scrollen gesteuert.">
+<meta name="description" content="Neubau Hauptstrasse 58, 4461 Böckten BL: sechs Wohnungen auf drei Geschossen, vier im Verkauf. Gartenwohnungen, Etagenwohnungen und Dach-Maisonetten mit Galerie.">
 <meta name="theme-color" content="#07080b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hauptstrasse 58, Böckten – Sechs Wohnungen im Ergolztal">
+<meta property="og:description" content="Vom Gartensitzplatz bis unters Dach: sechs Wohnungen, vier im Verkauf. Architektur, Bau und Ausbau aus einer Hand.">
+<meta property="og:locale" content="de_CH">
+<meta property="og:image" content="https://projektraum-schweiz.ch/hauptstrasse58-boeckten-test/bilder/render-aussen-pp-1200.webp">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="bilder/render-aussen-pp-1200.webp" imagesrcset="bilder/render-aussen-pp-1200.webp 1200w, bilder/render-aussen-pp.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/newsreader-latin-300-italic.woff2" crossorigin>
 <style>
 @font-face{font-family:'Plex';src:url('../fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Plex';src:url('../fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -22,34 +30,65 @@
   --ease:cubic-bezier(.16,1,.3,1);
   --gut:clamp(20px,5vw,64px);
   --max:1360px;
+  --navh:60px;
 }
-html,body{background:var(--ink);color:var(--paper)}
 *{box-sizing:border-box}
+html,body{background:var(--ink);color:var(--paper)}
 html{overflow-x:clip;scroll-behavior:auto}
 body{margin:0;font-family:'Plex',system-ui,sans-serif;font-size:clamp(15px,.4vw + 14px,17px);line-height:1.6;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.025em;line-height:1.05}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 .serif{font-family:'News',Georgia,serif;font-style:italic;font-weight:300}
 .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
-.lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,234,225,.56);font-weight:500}
+.lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,234,225,.56);font-weight:500;margin:0}
 .tnum{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent);color:#07080b;padding:10px 16px;border-radius:0 0 3px 0}
+.skip:focus{left:0}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:60;mix-blend-mode:normal;transition:background .4s var(--ease),border-color .4s var(--ease)}
-.nav-in{max-width:var(--max);margin:0 auto;padding:14px var(--gut);display:flex;align-items:center;gap:24px}
-.nav.solid{background:rgba(7,8,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
-.test{margin-right:auto}
+.nav{position:fixed;top:0;left:0;right:0;z-index:90;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:13px var(--gut);display:flex;align-items:center;gap:20px}
+.nav.solid{background:rgba(7,8,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.15;flex:0 0 auto}
 .brand b{font-weight:500;font-size:15px;letter-spacing:-.01em}
-.brand span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.nav-links{display:flex;gap:22px}
-.nav-links a{text-decoration:none;font-size:13.5px;color:var(--muted);transition:color .2s}
+.brand span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.test{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(194,160,106,.16);border:1px solid rgba(194,160,106,.42);color:#e2cfa8;padding:4px 10px;border-radius:999px;white-space:nowrap;margin-right:auto}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{text-decoration:none;font-size:13px;color:var(--muted);transition:color .2s;white-space:nowrap}
 .nav-links a:hover,.nav-links a.on{color:var(--paper)}
 .nav-links a.on{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent);text-decoration-thickness:1px}
-.cta{text-decoration:none;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:border-color .2s,background .2s;white-space:nowrap}
+.cta{text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:9px 17px;transition:border-color .2s,background .2s;white-space:nowrap;display:inline-block}
 .cta:hover{border-color:var(--accent);background:rgba(194,160,106,.1)}
-@media(max-width:860px){.nav-links{display:none}}
+.cta.solid{background:var(--accent);border-color:var(--accent);color:#0a0b0e;font-weight:500}
+.cta.solid:hover{background:#d2b27f}
+.burger{display:none;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;flex:0 0 auto}
+.burger i{display:block;width:16px;height:1px;background:var(--paper);position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--paper);transition:transform .3s var(--ease),opacity .2s}
+.burger i::before{top:-5px}.burger i::after{top:5px}
+.nav.open .burger i{background:transparent}
+.nav.open .burger i::before{transform:translateY(5px) rotate(45deg)}
+.nav.open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:1120px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .nav .cta:not(.menu-cta){display:none}
+}
+.menu{position:fixed;inset:0;z-index:85;background:rgba(7,8,11,.97);backdrop-filter:blur(8px);display:flex;flex-direction:column;justify-content:center;padding:var(--navh) var(--gut) 40px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.nav.open ~ .menu{opacity:1;pointer-events:auto}
+.menu a{text-decoration:none;font-family:'News',Georgia,serif;font-weight:300;font-size:clamp(1.6rem,7vw,2.4rem);padding:9px 0;border-bottom:1px solid rgba(239,234,225,.08);display:flex;justify-content:space-between;align-items:baseline}
+.menu a em{font-style:normal;font-size:11px;letter-spacing:.16em;color:var(--faint);font-family:'Plex',sans-serif}
+.menu .mfoot{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* sticky mobile action bar */
+.actbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(7,8,11,.9);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s var(--ease)}
+.actbar.show{transform:none}
+.actbar a{flex:1;text-align:center;text-decoration:none;font-size:13.5px;padding:11px 8px;border-radius:999px;border:1px solid var(--line)}
+.actbar a.pri{background:var(--accent);border-color:var(--accent);color:#0a0b0e;font-weight:500}
+@media(max-width:860px){.actbar{display:flex}body{padding-bottom:0}}
 
 /* ---------- stage ---------- */
 .stage{position:relative;height:620svh}
@@ -58,30 +97,38 @@ h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.025em;line-height:1.05}
 .shot img{width:100%;height:100%;object-fit:cover}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,11,.88) 0%,rgba(7,8,11,.3) 40%,rgba(7,8,11,.1) 64%,rgba(7,8,11,.52) 100%)}
 .pin::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to right,rgba(7,8,11,.82) 0%,rgba(7,8,11,.58) 26%,rgba(7,8,11,.18) 52%,rgba(7,8,11,0) 72%)}
-@media(max-width:860px){.pin::before{background:linear-gradient(to bottom,rgba(7,8,11,.58) 0%,rgba(7,8,11,.3) 20%,rgba(7,8,11,.52) 46%,rgba(7,8,11,.66) 64%,rgba(7,8,11,.9) 100%)}}
-.bsp{position:absolute;right:12px;bottom:10px;z-index:3;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,234,225,.62);background:rgba(7,8,11,.45);padding:4px 8px;border-radius:2px}
+@media(max-width:860px){.pin::before{background:linear-gradient(to bottom,rgba(7,8,11,.52) 0%,rgba(7,8,11,.26) 20%,rgba(7,8,11,.5) 46%,rgba(7,8,11,.66) 70%,rgba(7,8,11,.92) 100%)}
+.shot::after{background:linear-gradient(to top,rgba(7,8,11,.84) 0%,rgba(7,8,11,.22) 42%,rgba(7,8,11,.06) 66%,rgba(7,8,11,.26) 100%)}}
+.bsp{position:absolute;right:12px;bottom:10px;z-index:3;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,234,225,.62);background:rgba(7,8,11,.45);padding:4px 8px;border-radius:2px;margin:0}
+.stage .bsp{bottom:auto;top:calc(var(--navh) + 14px)}
+@media(max-width:860px){.stage .bsp{top:calc(var(--navh) + 46px);bottom:auto}}
 
-.hero-copy{position:absolute;left:var(--gut);right:var(--gut);top:50%;transform:translateY(-50%);z-index:4;max-width:760px;will-change:opacity,transform}
+.hero-copy{position:absolute;left:var(--gut);right:var(--gut);top:50%;transform:translateY(calc(-50% - var(--ty,0vh)));z-index:4;max-width:760px;will-change:opacity,transform}
 .hero-copy h1{font-size:clamp(2.3rem,5.6vw,4.6rem);margin:14px 0 20px}
-.hero-copy p{color:var(--muted);max-width:46ch;margin:0}
+.hero-copy p.sub{color:var(--muted);max-width:46ch;margin:0}
 .hero-meta{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:30px}
 .hero-meta div{font-size:12.5px;color:rgba(239,234,225,.78);line-height:1.35}
 .hero-meta b{display:block;font-weight:500;font-size:20px;color:var(--paper);letter-spacing:-.02em;margin-bottom:3px}
+@media(max-width:860px){.hero-copy{top:auto;bottom:32svh;transform:translateY(calc(-1 * var(--ty,0vh)))}.hero-meta{gap:14px 26px}}
 
 .hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;will-change:opacity}
 .hint span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,234,225,.66)}
 .hint i{display:block;width:1px;height:38px;background:linear-gradient(to bottom,transparent,var(--accent))}
 
-/* floor rail */
 .rail{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:0;opacity:0;will-change:opacity}
-.rail .r{display:flex;align-items:center;gap:12px;height:34px}
-.rail .dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(239,234,225,.5);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.rail .r{display:flex;align-items:center;gap:12px;height:34px;text-decoration:none}
+.rail .dot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(239,234,225,.5);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);flex:0 0 auto}
 .rail .r.on .dot{background:var(--accent);border-color:var(--accent);transform:scale(1.5)}
 .rail .t{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,234,225,.72);transition:color .3s var(--ease)}
 .rail .r.on .t{color:var(--paper)}
+.rail .r:hover .t{color:var(--paper)}
 @media(max-width:860px){.rail{display:none}}
+.mrail{position:absolute;left:var(--gut);right:var(--gut);top:calc(var(--navh) + 14px);z-index:5;display:none;flex-wrap:wrap;align-items:center;gap:5px;opacity:0}
+.mrail i{flex:1 1 0;height:2px;background:rgba(239,234,225,.26);border-radius:2px}
+.mrail i.on{background:var(--accent)}
+.mrail b{flex:0 0 100%;order:-1;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,234,225,.82);font-weight:500;margin-bottom:3px}
+@media(max-width:860px){.mrail{display:flex}}
 
-/* floor card */
 .card{position:absolute;right:var(--gut);bottom:12svh;z-index:5;width:min(390px,78vw);background:rgba(10,12,16,.76);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:4px;padding:22px 24px;opacity:0;will-change:opacity,transform}
 .card .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:13px;flex-wrap:wrap}
 .card h3{font-size:1.4rem;flex:1 1 auto;min-width:0}
@@ -89,40 +136,24 @@ h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.025em;line-height:1.05}
 .card dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:7px 16px;font-size:13.5px}
 .card dt{color:var(--muted)}
 .card dd{margin:0;text-align:right}
-.card .pr{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:1.15rem;letter-spacing:-.02em}
-@media(max-width:860px){.card{left:var(--gut);right:var(--gut);width:auto;bottom:9svh;padding:18px}}
+.card .pr{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:1.15rem;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .pr a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(194,160,106,.4);white-space:nowrap}
+@media(max-width:860px){.card{left:var(--gut);right:var(--gut);width:auto;bottom:9svh;padding:17px 18px}.card h3{font-size:1.2rem}}
 
 /* ---------- sections ---------- */
-section.band{position:relative;scroll-margin-top:72px;padding:clamp(80px,11vw,160px) 0;background:var(--ink)}
+section.band{position:relative;scroll-margin-top:var(--navh);padding:clamp(80px,11vw,160px) 0;background:var(--ink)}
 section.band.alt{background:var(--ink2)}
 .head{max-width:62ch;margin-bottom:clamp(40px,5vw,72px)}
 .head h2{font-size:clamp(1.9rem,4.4vw,3.3rem);margin:14px 0 16px}
 .head p{color:var(--muted);margin:0;max-width:52ch}
-
 .rev{opacity:1}
 html.js .rev{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 html.js .rev.in{opacity:1;transform:none}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(18px,2vw,28px)}
-.unit{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--ink3);display:flex;flex-direction:column}
-.unit .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
-.unit .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
-.unit:hover .ph img{transform:scale(1.04)}
-.unit .bd{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
-.unit h3{font-size:1.3rem;margin-bottom:4px}
-.unit .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
-.unit dl{margin:0 0 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:13.5px}
-.unit dt{color:var(--muted)}.unit dd{margin:0;text-align:right}
-.unit .pr{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.unit .pr b{font-weight:400;font-size:1.2rem;letter-spacing:-.02em}
-.tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.tag.free{color:var(--accent);border-color:rgba(194,160,106,.45)}
-.note{margin-top:28px;font-size:13px;color:var(--faint);max-width:70ch}
 .sub-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,234,225,.56);font-weight:500;margin:0 0 20px}
-.unit[id]{scroll-margin-top:88px}
+.note{margin-top:28px;font-size:13px;color:var(--faint);max-width:72ch}
 
 /* ---------- wohnungs-schema ---------- */
-.stack{max-width:1000px;margin:0 0 clamp(48px,6vw,84px)}
+.stack{max-width:1000px;margin:0 0 clamp(44px,5vw,72px)}
 .stack-roof{margin-left:176px;height:clamp(44px,5vw,74px)}
 .stack-roof svg{display:block;width:100%;height:100%}
 .stack-roof path{fill:none;stroke:rgba(239,234,225,.32);stroke-width:1}
@@ -158,14 +189,53 @@ a.stack-u:hover{background:rgba(194,160,106,.2)}
   .stack-ug .stack-u{min-height:62px}
 }
 
+/* ---------- filter + units ---------- */
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 26px}
+.filter button{font-size:12.5px;letter-spacing:.04em;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:all .25s var(--ease)}
+.filter button:hover{color:var(--paper);border-color:rgba(239,234,225,.3)}
+.filter button[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:#0a0b0e;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(18px,2vw,28px)}
+.unit{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--ink3);display:flex;flex-direction:column;scroll-margin-top:calc(var(--navh) + 20px)}
+.unit[hidden]{display:none}
+.unit .ph{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;width:100%;cursor:zoom-in}
+.unit .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.unit:hover .ph img{transform:scale(1.04)}
+.unit .bd{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.unit h3{font-size:1.3rem;margin-bottom:4px}
+.unit .sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.unit dl{margin:0 0 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:13.5px}
+.unit dt{color:var(--muted)}.unit dd{margin:0;text-align:right}
+.unit .pr{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.unit .pr b{font-weight:400;font-size:1.2rem;letter-spacing:-.02em}
+.unit .ask{margin-top:14px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(194,160,106,.4);align-self:flex-start;padding-bottom:2px}
+.unit .ask:hover{border-color:var(--accent)}
+.tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.free{color:var(--accent);border-color:rgba(194,160,106,.45)}
+.unit.sold{opacity:.68}
+
+/* ---------- film ---------- */
+.filmbox{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000}
+.filmbox video{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+
+/* ---------- ausstattung ---------- */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+@media(min-width:980px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.feat{grid-template-columns:1fr}}
+.feat>div{background:var(--ink);padding:26px 24px 30px}
+.feat h3{font-size:1.1rem;margin-bottom:9px}
+.feat p{margin:0;font-size:13.5px;color:var(--muted)}
+.feat .n{font-size:10.5px;letter-spacing:.16em;color:var(--faint);display:block;margin-bottom:14px}
+.spec{display:grid;grid-template-columns:1fr auto;gap:12px 20px;font-size:14.5px;border-top:1px solid var(--line);padding-top:18px;margin:0}
+.spec dt{color:var(--muted)}.spec dd{margin:0;text-align:right}
+
 /* reel */
-.reel{position:relative;height:330svh}
+.reel{position:relative;height:330svh;background:var(--ink2)}
 .reel .pin{display:flex;flex-direction:column;justify-content:center;background:var(--ink2)}
 .reel-head{padding:0 var(--gut);margin-bottom:28px;max-width:var(--max);margin-inline:auto;width:100%}
 .reel-head h2{font-size:clamp(1.8rem,4vw,3rem);margin:12px 0 0}
 .track{display:flex;gap:clamp(14px,2vw,26px);padding-inline:var(--gut);will-change:transform}
 .slide{flex:0 0 clamp(260px,46vw,620px)}
-.slide .ph{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:4px}
+.slide .ph{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;border-radius:4px;width:100%;cursor:zoom-in}
 .slide .ph img{width:100%;height:100%;object-fit:cover}
 .slide .cap{margin-top:12px;display:flex;gap:12px;align-items:baseline}
 @media(max-width:700px){.slide .cap{flex-direction:column;gap:2px}.slide .cap span{font-size:12.5px}}
@@ -175,87 +245,192 @@ a.stack-u:hover{background:rgba(194,160,106,.2)}
 .prog i{display:block;height:1px;background:var(--line);position:relative}
 .prog i::after{content:"";position:absolute;left:0;top:0;height:1px;width:var(--p,0%);background:var(--accent)}
 
-/* plans */
-.plan{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
-.plan img{width:100%;height:auto}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);align-items:start}
+/* ---------- pläne ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{font-size:12.5px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted);transition:all .25s var(--ease)}
+.tabs button:hover{color:var(--paper)}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#0a0b0e;font-weight:500}
+.plan{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;position:relative;display:block;width:100%;cursor:zoom-in}
+.plan img{width:100%;height:auto;display:block}
+#planbox{aspect-ratio:4/3}
+#planbox img{height:100%;object-fit:contain}
+.ans img{aspect-ratio:40/21;object-fit:cover}
+.plan .zoom{position:absolute;right:10px;top:10px;background:rgba(7,8,11,.74);color:var(--paper);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+.plancap{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,3vw,48px);align-items:start}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
-.spec{display:grid;grid-template-columns:1fr auto;gap:12px 20px;font-size:14.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:0}
-.spec dt{color:var(--muted)}.spec dd{margin:0;text-align:right}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:clamp(34px,4vw,56px)}
+.ans button{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;display:block;padding:0;cursor:zoom-in}
+.ans img{width:100%;height:auto}
+.ans em{display:block;font-style:normal;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:9px 10px;background:var(--ink);text-align:left}
 
-/* contact */
+/* ---------- lage ---------- */
+.lagegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:clamp(34px,4vw,56px)}
+@media(min-width:980px){.lagegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.lagegrid{grid-template-columns:1fr}}
+.lagegrid>div{background:var(--ink2);padding:24px}
+.lagegrid dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lagegrid dd{margin:0;font-size:13.5px;color:var(--muted)}
+.maplink{display:inline-flex;align-items:center;gap:8px;margin-top:22px;text-decoration:none;font-size:13.5px;border-bottom:1px solid var(--accent);padding-bottom:3px}
+
+/* ---------- kauf ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.steps>div{background:var(--ink);padding:24px 22px 28px}
+.steps .n{font-family:'News',Georgia,serif;font-style:italic;font-weight:300;font-size:2rem;color:var(--accent);line-height:1;display:block;margin-bottom:12px}
+.steps h3{font-size:1.05rem;margin-bottom:7px}
+.steps p{margin:0;font-size:13px;color:var(--muted)}
+
+/* rechner */
+.calc{margin-top:clamp(40px,5vw,72px);border:1px solid var(--line);border-radius:4px;background:var(--ink2);padding:clamp(24px,3vw,40px)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);align-items:start}
+@media(max-width:760px){.calc-grid{grid-template-columns:1fr}}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:9px;gap:12px}
+.field label b{color:var(--paper);font-weight:500;font-size:14.5px}
+.field select,.field input[type=number]{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:3px;color:var(--paper);padding:11px 13px;font-size:14.5px}
+input[type=range]{width:100%;accent-color:var(--accent);height:22px}
+.calc-out{border-top:1px solid var(--line);padding-top:18px}
+.calc-out dl{display:grid;grid-template-columns:1fr auto;gap:10px 18px;margin:0;font-size:14px}
+.calc-out dt{color:var(--muted)}
+.calc-out dd{margin:0;text-align:right}
+.calc-tot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.calc-tot span{font-size:12.5px;color:var(--muted)}
+.calc-tot b{font-weight:400;font-size:1.6rem;letter-spacing:-.02em}
+.calc .hinweis{margin:18px 0 0;font-size:12px;color:var(--faint);line-height:1.5}
+@media(max-width:560px){.calc-tot{flex-direction:column;align-items:flex-start;gap:3px}.calc-tot b{font-size:1.4rem}.calc-out dl{grid-template-columns:1fr auto}}
+.flag{margin-top:14px;font-size:13px;padding:10px 14px;border-radius:3px;border:1px solid var(--line)}
+.flag.ok{color:#bfe0c4;border-color:rgba(140,200,150,.3);background:rgba(140,200,150,.07)}
+.flag.warn{color:#e8cf9f;border-color:rgba(194,160,106,.4);background:rgba(194,160,106,.09)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:clamp(18px,2vw,28px);margin-top:clamp(40px,5vw,72px)}
+.team>div{border:1px solid var(--line);border-radius:4px;padding:24px;background:var(--ink)}
+.team h3{font-size:1.1rem;margin-bottom:5px}
+.team .role{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.team p{margin:0;font-size:13.5px;color:var(--muted)}
+.team img{width:68px;height:68px;border-radius:50%;object-fit:cover;margin-bottom:14px}
+.team a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(194,160,106,.4)}
+
+/* ---------- kontakt ---------- */
 .end{background:var(--ink3);border-top:1px solid var(--line)}
 .end h2{font-size:clamp(2rem,5.4vw,4rem)}
-.end .row{display:flex;flex-wrap:wrap;gap:40px 72px;margin-top:40px}
-.end a.mail{font-size:clamp(1.1rem,2.2vw,1.5rem);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px}
-footer{padding:36px 0 44px;font-size:12.5px;color:var(--faint);border-top:1px solid var(--line);background:var(--ink)}
+.kon{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,4vw,64px);align-items:start;margin-top:36px}
+@media(max-width:860px){.kon{grid-template-columns:1fr}}
+.kon .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.vcard{border:1px solid var(--line);border-radius:4px;padding:26px;background:var(--ink)}
+.vcard h3{font-size:1.2rem;margin-bottom:4px}
+.vcard .role{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.vcard a{display:block;text-decoration:none;font-size:1.02rem;margin-bottom:7px}
+.vcard a:hover{color:var(--accent)}
+.vcard .adr{margin:16px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+footer{padding:34px 0 calc(44px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--faint);border-top:1px solid var(--line);background:var(--ink)}
 footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
-.test{font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:rgba(194,160,106,.16);border:1px solid rgba(194,160,106,.42);color:#e2cfa8;padding:5px 11px;border-radius:999px;white-space:nowrap}
-@media(max-width:420px){.test{display:none}}
-@media(prefers-reduced-motion:reduce){html.js .rev{opacity:1;transform:none}}
+footer a{text-decoration:none;border-bottom:1px solid rgba(239,234,225,.2)}
+@media(max-width:860px){footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:150;background:rgba(4,5,7,.96);display:none;align-items:center;justify-content:center;padding:clamp(14px,3vw,48px)}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:86svh;width:auto;height:auto;object-fit:contain;border-radius:3px}
+.lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:13px;color:var(--muted);padding-inline:60px}
+.lb .x{position:absolute;top:14px;right:16px;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(7,8,11,.5)}
+.lb .pv{left:12px}.lb .nx{right:12px}
+.lb .x:hover,.lb .nv:hover{border-color:var(--accent)}
+
+@media(prefers-reduced-motion:reduce){
+  html.js .rev{opacity:1;transform:none}
+  .unit:hover .ph img{transform:none}
+}
+@media print{
+  .nav,.menu,.actbar,.hint,.rail,.mrail,.lb,.reel,.stage{display:none!important}
+  body{background:#fff;color:#000}
+}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#wohnungen">Zum Inhalt springen</a>
 
 <nav class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="#top"><b>Hauptstrasse 58</b><span>Böckten</span></a>
+    <a class="brand" href="#"><b>Hauptstrasse 58</b><span>Böckten BL</span></a>
     <span class="test">Testversion</span>
     <div class="nav-links" id="navlinks">
       <a href="#fahrt">Das Haus</a>
       <a href="#wohnungen">Wohnungen</a>
-      <a href="#kuechen">Küchen</a>
+      <a href="#film">Film</a>
+      <a href="#ausstattung">Ausstattung</a>
       <a href="#plaene">Pläne</a>
+      <a href="#lage">Lage</a>
+      <a href="#kauf">Kauf</a>
       <a href="#kontakt">Kontakt</a>
     </div>
-    <a class="cta" href="#kontakt">Dokumentation</a>
+    <a class="cta solid" href="#kontakt">Dokumentation</a>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i></button>
   </div>
 </nav>
 
-<!-- ============ STAGE ============ -->
-<section class="stage" id="fahrt">
+<div class="menu" id="menu" hidden>
+  <a href="#fahrt">Das Haus<em>01</em></a>
+  <a href="#wohnungen">Wohnungen<em>02</em></a>
+  <a href="#film">Film<em>03</em></a>
+  <a href="#ausstattung">Ausstattung<em>04</em></a>
+  <a href="#plaene">Pläne<em>05</em></a>
+  <a href="#lage">Lage<em>06</em></a>
+  <a href="#kauf">Kauf<em>07</em></a>
+  <a href="#kontakt">Kontakt<em>08</em></a>
+  <div class="mfoot">
+    <a class="cta menu-cta solid" href="mailto:boeckten@hby.ch?subject=Dokumentation%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Dokumentation</a>
+    <a class="cta menu-cta" href="tel:+41796588668">+41 79 658 86 68</a>
+  </div>
+</div>
+
+<!-- ============ 01 KAMERAFAHRT ============ -->
+<section class="stage" id="fahrt" aria-label="Kamerafahrt durch das Haus">
   <div class="pin">
     <div class="shot" data-shot="0"><img src="bilder/render-aussen-pp-1200.webp" srcset="bilder/render-aussen-pp-1200.webp 1200w, bilder/render-aussen-pp.webp 2400w" sizes="100vw" alt="Mehrfamilienhaus Hauptstrasse 58 in Böckten, Gartenseite" fetchpriority="high"></div>
-    <div class="shot" data-shot="1"><img src="bilder/render-eingang-pp2-1200.webp" srcset="bilder/render-eingang-pp2-1200.webp 1200w, bilder/render-eingang-pp2.webp 2086w" sizes="100vw" alt="Eingangsseite mit Vorplatz und Veloparkplätzen" loading="lazy"></div>
-    <div class="shot" data-shot="2"><img src="bilder/render-w2-wohnen-1200.webp" srcset="bilder/render-w2-wohnen-1200.webp 1200w, bilder/render-w2-wohnen.webp 2400w" sizes="100vw" alt="Erdgeschoss, Wohnen und Essen mit Zugang zum Gartensitzplatz" loading="lazy"></div>
-    <div class="shot" data-shot="3"><img src="bilder/render-w4-wohnen-1200.webp" srcset="bilder/render-w4-wohnen-1200.webp 1200w, bilder/render-w4-wohnen.webp 2400w" sizes="100vw" alt="1. Obergeschoss, Wohnen und Essen mit Zugang zum Balkon" loading="lazy"></div>
-    <div class="shot" data-shot="4"><img src="bilder/render-w5-wohnen-blau-1200.webp" srcset="bilder/render-w5-wohnen-blau-1200.webp 1200w, bilder/render-w5-wohnen-blau.webp 2400w" sizes="100vw" alt="Dachgeschoss, Wohnen unter dem First mit Küche in Dunkelblau" loading="lazy"></div>
-    <div class="shot" data-shot="5"><img src="bilder/render-w5-galerie-1200.webp" srcset="bilder/render-w5-galerie-1200.webp 1200w, bilder/render-w5-galerie.webp 2400w" sizes="100vw" alt="Galerie unter dem Dach, rund 55 Quadratmeter" loading="lazy"></div>
+    <div class="shot" data-shot="1"><img src="bilder/render-eingang-pp2-1200.webp" srcset="bilder/render-eingang-pp2-1200.webp 1200w, bilder/render-eingang-pp2.webp 2086w" sizes="100vw" alt="Eingangsseite mit Vorplatz und Veloparkplätzen" loading="lazy" decoding="async"></div>
+    <div class="shot" data-shot="2"><img src="bilder/render-w2-wohnen-1200.webp" srcset="bilder/render-w2-wohnen-1200.webp 1200w, bilder/render-w2-wohnen.webp 2400w" sizes="100vw" alt="Erdgeschoss, Wohnen und Essen mit Zugang zum Gartensitzplatz" loading="lazy" decoding="async"></div>
+    <div class="shot" data-shot="3"><img src="bilder/render-w4-wohnen-1200.webp" srcset="bilder/render-w4-wohnen-1200.webp 1200w, bilder/render-w4-wohnen.webp 2400w" sizes="100vw" alt="1. Obergeschoss, Wohnen und Essen mit Zugang zum Balkon" loading="lazy" decoding="async"></div>
+    <div class="shot" data-shot="4"><img src="bilder/render-w5-wohnen-blau-1200.webp" srcset="bilder/render-w5-wohnen-blau-1200.webp 1200w, bilder/render-w5-wohnen-blau.webp 2400w" sizes="100vw" alt="Dachgeschoss, Wohnen unter dem First mit Küche in Dunkelblau" loading="lazy" decoding="async"></div>
+    <div class="shot" data-shot="5"><img src="bilder/render-w5-galerie-1200.webp" srcset="bilder/render-w5-galerie-1200.webp 1200w, bilder/render-w5-galerie.webp 2400w" sizes="100vw" alt="Galerie unter dem Dach, rund 55 Quadratmeter" loading="lazy" decoding="async"></div>
 
     <p class="bsp">Bildbeispiel</p>
 
     <div class="hero-copy" id="herocopy">
       <p class="lbl">Neubau · 4461 Böckten BL</p>
       <h1>Vom Gartensitzplatz<br>bis unters <span class="serif">Dach</span></h1>
-      <p>Sechs Wohnungen auf drei Geschossen, zum Kauf und zur Miete. Scrollen fährt die Kamera durchs Haus – Geschoss für Geschoss bis auf die Galerie.</p>
+      <p class="sub">Sechs Wohnungen auf drei Geschossen, zum Kauf und zur Miete. Scrollen fährt die Kamera durchs Haus – Geschoss für Geschoss bis auf die Galerie.</p>
       <div class="hero-meta">
         <div><b class="tnum">4</b>Wohnungen im Verkauf</div>
         <div><b class="tnum">112–155 m²</b>Wohnfläche</div>
-        <div><b class="tnum">ab CHF 900'000</b>Verkaufspreis</div>
+        <div><b class="tnum">ab CHF 900’000</b>Verkaufspreis</div>
       </div>
     </div>
 
-    <div class="rail" id="rail">
-      <div class="r" data-r="0"><i class="dot"></i><span class="t">Aussen</span></div>
-      <div class="r" data-r="1"><i class="dot"></i><span class="t">Eingang</span></div>
-      <div class="r" data-r="2"><i class="dot"></i><span class="t">Erdgeschoss</span></div>
-      <div class="r" data-r="3"><i class="dot"></i><span class="t">1. Obergeschoss</span></div>
-      <div class="r" data-r="4"><i class="dot"></i><span class="t">Dachgeschoss</span></div>
-      <div class="r" data-r="5"><i class="dot"></i><span class="t">Galerie</span></div>
-    </div>
+    <nav class="rail" id="rail" aria-label="Geschosse">
+      <a class="r" data-r="0" href="#fahrt"><i class="dot"></i><span class="t">Aussen</span></a>
+      <a class="r" data-r="1" href="#fahrt"><i class="dot"></i><span class="t">Eingang</span></a>
+      <a class="r" data-r="2" href="#fahrt"><i class="dot"></i><span class="t">Erdgeschoss</span></a>
+      <a class="r" data-r="3" href="#fahrt"><i class="dot"></i><span class="t">1. Obergeschoss</span></a>
+      <a class="r" data-r="4" href="#fahrt"><i class="dot"></i><span class="t">Dachgeschoss</span></a>
+      <a class="r" data-r="5" href="#fahrt"><i class="dot"></i><span class="t">Galerie</span></a>
+    </nav>
+
+    <div class="mrail" id="mrail" aria-hidden="true"><b id="mfl">Aussen</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="card" id="card" aria-live="polite">
       <div class="top"><h3 id="c-t">—</h3><span class="st" id="c-s"></span></div>
       <dl id="c-dl"></dl>
-      <div class="pr" id="c-p"></div>
+      <div class="pr" id="c-p"><span id="c-pv"></span><a id="c-a" href="#wohnungen">Details</a></div>
     </div>
 
     <div class="hint" id="hint"><span>Scrollen</span><i></i></div>
   </div>
 </section>
 
-<!-- ============ WOHNUNGEN ============ -->
+<!-- ============ 02 WOHNUNGEN ============ -->
 <section class="band" id="wohnungen">
   <div class="wrap">
     <div class="head rev">
@@ -268,13 +443,13 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
       <div class="stack-roof" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 L50 0 L100 10" vector-effect="non-scaling-stroke"/></svg></div>
       <div class="stack-row">
         <span class="stack-fl">Dachgeschoss mit Galerie</span>
-        <a class="stack-u is-free" href="#w5"><b>Maisonette-Dachwohnung mit Galerie</b><span>154.5&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1'240'000</span><span class="stack-n">W5</span></a>
-        <a class="stack-u is-free" href="#w6"><b>Maisonette-Dachwohnung mit Galerie</b><span>155.0&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1'240'000</span><span class="stack-n">W6</span></a>
+        <a class="stack-u is-free" href="#w5"><b>Maisonette-Dachwohnung mit Galerie</b><span>154.5&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1’240’000</span><span class="stack-n">W5</span></a>
+        <a class="stack-u is-free" href="#w6"><b>Maisonette-Dachwohnung mit Galerie</b><span>155.0&nbsp;m²</span><span class="stack-s">verfügbar, CHF&nbsp;1’240’000</span><span class="stack-n">W6</span></a>
       </div>
       <div class="stack-row">
         <span class="stack-fl">1. Obergeschoss</span>
-        <span class="stack-u is-rent"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">zu vermieten</span><span class="stack-n">W3</span></span>
-        <a class="stack-u is-free" href="#w4"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">Kauf oder Miete, CHF&nbsp;900'000</span><span class="stack-n">W4</span></a>
+        <a class="stack-u is-rent" href="#w3"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">zu vermieten</span><span class="stack-n">W3</span></a>
+        <a class="stack-u is-free" href="#w4"><b>Etagenwohnung</b><span>4½ Zimmer, 112&nbsp;m²</span><span class="stack-s">Kauf oder Miete, CHF&nbsp;900’000</span><span class="stack-n">W4</span></a>
       </div>
       <div class="stack-row">
         <span class="stack-fl">Erdgeschoss</span>
@@ -287,11 +462,20 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
       </div>
     </figure>
 
-    <h3 class="sub-h rev">Im Verkauf</h3>
+    <div class="filter rev" role="group" aria-label="Wohnungen filtern">
+      <button type="button" data-f="alle" aria-pressed="true">Alle sechs</button>
+      <button type="button" data-f="kauf" aria-pressed="false">Im Verkauf (4)</button>
+      <button type="button" data-f="miete" aria-pressed="false">Zur Miete (2)</button>
+      <button type="button" data-f="dach" aria-pressed="false">Dachgeschoss (2)</button>
+    </div>
 
-    <div class="grid">
-      <article class="unit rev" id="w1">
-        <div class="ph"><img src="bilder/render-w2-uebersicht-1200.webp" alt="Gartenwohnung im Erdgeschoss mit Zugang zum Sitzplatz" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
+    <div class="grid" id="units">
+
+      <article class="unit rev" id="w1" data-cat="kauf">
+        <button class="ph" type="button" data-full="bilder/render-w2-wohnen.webp" data-cap="W1 · Gartenwohnung im Erdgeschoss (Bildbeispiel)" aria-label="Bild von W1 vergrössern">
+          <img src="bilder/render-w2-uebersicht-1200.webp" alt="Gartenwohnung im Erdgeschoss mit Zugang zum Sitzplatz" loading="lazy" decoding="async">
+          <span class="bsp">Bildbeispiel</span>
+        </button>
         <div class="bd">
           <h3>W1 · Erdgeschoss</h3>
           <p class="sub">4½-Zimmer-Gartenwohnung</p>
@@ -301,11 +485,15 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
             <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
           </dl>
           <div class="pr"><b>Preis auf Anfrage</b><span class="tag free">im Verkauf</span></div>
+          <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W1%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W1</a>
         </div>
       </article>
 
-      <article class="unit rev" id="w4">
-        <div class="ph"><img src="bilder/render-w4-wohnen-1200.webp" alt="W4, Wohnen und Essen mit Zugang zum Balkon" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
+      <article class="unit rev" id="w4" data-cat="kauf miete">
+        <button class="ph" type="button" data-full="bilder/render-w4-wohnen.webp" data-cap="W4 · Etagenwohnung im 1. Obergeschoss (Bildbeispiel)" aria-label="Bild von W4 vergrössern">
+          <img src="bilder/render-w4-wohnen-1200.webp" alt="W4, Wohnen und Essen mit Zugang zum Balkon" loading="lazy" decoding="async">
+          <span class="bsp">Bildbeispiel</span>
+        </button>
         <div class="bd">
           <h3>W4 · 1. Obergeschoss</h3>
           <p class="sub">4½-Zimmer-Wohnung</p>
@@ -314,12 +502,16 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
             <dt>Aussenraum</dt><dd class="tnum">Balkon ca. 12 m²</dd>
             <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
           </dl>
-          <div class="pr"><b class="tnum">CHF 900'000</b><span class="tag free">Kauf oder Miete</span></div>
+          <div class="pr"><b class="tnum">CHF 900’000</b><span class="tag free">Kauf oder Miete</span></div>
+          <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W4%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W4</a>
         </div>
       </article>
 
-      <article class="unit rev" id="w5">
-        <div class="ph"><img src="bilder/render-w5-wohnen-blau-1200.webp" alt="W5, Dach-Maisonette mit Küche in Dunkelblau" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
+      <article class="unit rev" id="w5" data-cat="kauf dach">
+        <button class="ph" type="button" data-full="bilder/render-w5-wohnen-blau.webp" data-cap="W5 · Dach-Maisonette mit Küche in Dunkelblau (Bildbeispiel)" aria-label="Bild von W5 vergrössern">
+          <img src="bilder/render-w5-wohnen-blau-1200.webp" alt="W5, Dach-Maisonette mit Küche in Dunkelblau" loading="lazy" decoding="async">
+          <span class="bsp">Bildbeispiel</span>
+        </button>
         <div class="bd">
           <h3>W5 · Dachgeschoss</h3>
           <p class="sub">Dach-Maisonette mit Galerie</p>
@@ -328,12 +520,16 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
             <dt>Dachbalkon</dt><dd class="tnum">27.96 m²</dd>
             <dt>Hobbyraum UG</dt><dd class="tnum">18.65 m²</dd>
           </dl>
-          <div class="pr"><b class="tnum">CHF 1'240'000</b><span class="tag free">verfügbar</span></div>
+          <div class="pr"><b class="tnum">CHF 1’240’000</b><span class="tag free">verfügbar</span></div>
+          <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W5%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W5</a>
         </div>
       </article>
 
-      <article class="unit rev" id="w6">
-        <div class="ph"><img src="bilder/render-w6-wohnen-salbei-1200.webp" alt="W6, Dach-Maisonette, Variante mit Keramikplatten" loading="lazy"><p class="bsp">Bildbeispiel</p></div>
+      <article class="unit rev" id="w6" data-cat="kauf dach">
+        <button class="ph" type="button" data-full="bilder/render-w6-wohnen-salbei-1200.webp" data-cap="W6 · Dach-Maisonette, Variante mit Keramikplatten (Bildbeispiel)" aria-label="Bild von W6 vergrössern">
+          <img src="bilder/render-w6-wohnen-salbei-1200.webp" alt="W6, Dach-Maisonette, Variante mit Keramikplatten" loading="lazy" decoding="async">
+          <span class="bsp">Bildbeispiel</span>
+        </button>
         <div class="bd">
           <h3>W6 · Dachgeschoss</h3>
           <p class="sub">Dach-Maisonette mit Galerie</p>
@@ -342,43 +538,91 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
             <dt>Dachbalkon</dt><dd class="tnum">27.96 m²</dd>
             <dt>Hobbyraum UG</dt><dd class="tnum">16.84 m²</dd>
           </dl>
-          <div class="pr"><b class="tnum">CHF 1'240'000</b><span class="tag free">verfügbar</span></div>
+          <div class="pr"><b class="tnum">CHF 1’240’000</b><span class="tag free">verfügbar</span></div>
+          <a class="ask" href="mailto:boeckten@hby.ch?subject=Anfrage%20W6%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W6</a>
         </div>
       </article>
+
+      <article class="unit rev" id="w3" data-cat="miete">
+        <button class="ph" type="button" data-full="bilder/render-w3-wohnen-1200.webp" data-cap="W3 · Etagenwohnung zur Miete (Bildbeispiel)" aria-label="Bild von W3 vergrössern">
+          <img src="bilder/render-w3-wohnen-1200.webp" alt="W3, Wohnen und Essen im 1. Obergeschoss" loading="lazy" decoding="async">
+          <span class="bsp">Bildbeispiel</span>
+        </button>
+        <div class="bd">
+          <h3>W3 · 1. Obergeschoss</h3>
+          <p class="sub">4½-Zimmer-Wohnung zur Miete</p>
+          <dl>
+            <dt>Wohnfläche</dt><dd class="tnum">112 m²</dd>
+            <dt>Aussenraum</dt><dd class="tnum">Balkon ca. 12 m²</dd>
+            <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
+          </dl>
+          <div class="pr"><b>Mietzins auf Anfrage</b><span class="tag">zu vermieten</span></div>
+          <a class="ask" href="mailto:boeckten@hby.ch?subject=Mietanfrage%20W3%20%E2%80%93%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Unterlagen zu W3</a>
+        </div>
+      </article>
+
+      <article class="unit rev sold" id="w2" data-cat="">
+        <button class="ph" type="button" data-full="bilder/render-w2-wohnen.webp" data-cap="W2 · Gartenwohnung im Erdgeschoss, verkauft (Bildbeispiel)" aria-label="Bild von W2 vergrössern">
+          <img src="bilder/render-w2-wohnen-1200.webp" alt="W2, Gartenwohnung im Erdgeschoss" loading="lazy" decoding="async">
+          <span class="bsp">Bildbeispiel</span>
+        </button>
+        <div class="bd">
+          <h3>W2 · Erdgeschoss</h3>
+          <p class="sub">4½-Zimmer-Gartenwohnung</p>
+          <dl>
+            <dt>Wohnfläche</dt><dd class="tnum">112.1 m²</dd>
+            <dt>Aussenraum</dt><dd class="tnum">Gartensitzplatz ca. 20 m²</dd>
+            <dt>Hobbyraum UG</dt><dd>vorhanden</dd>
+          </dl>
+          <div class="pr"><b>—</b><span class="tag">verkauft</span></div>
+        </div>
+      </article>
+
     </div>
 
-    <p class="note rev">Das Haus umfasst sechs Wohnungen. W3 im 1. Obergeschoss wird vermietet (112 m², Mietzins auf Anfrage), W2 im Erdgeschoss ist verkauft. Erdgeschoss und 1. Obergeschoss sind gleich aufgebaut, W5 und W6 spiegelbildlich. Zu jeder Wohnung gehört ein Hobbyraum im Untergeschoss. Wohnfläche bei W5 und W6 inklusive Galerie (ca. 55 m²); Flächenangaben ca., massgebend sind Begründungsakt und Kaufvertrag.</p>
+    <p class="note rev">Erdgeschoss und 1. Obergeschoss sind gleich aufgebaut, W5 und W6 spiegelbildlich. Zu jeder Wohnung gehört ein Hobbyraum im Untergeschoss. Wohnfläche bei W5 und W6 inklusive Galerie (ca. 55 m²). Flächenangaben ca.; massgebend sind Begründungsakt und Kaufvertrag. Visualisierungen sind Bildbeispiele.</p>
   </div>
 </section>
 
-<!-- ============ KÜCHEN REEL ============ -->
-<section class="reel" id="kuechen">
-  <div class="pin">
-    <div class="reel-head">
-      <p class="lbl">Küchen nach Mass · Holz Ausbau &amp; Montage</p>
-      <h2>Drei Varianten, <span class="serif">eine Schreinerei</span></h2>
-    </div>
-    <div class="track" id="track">
-      <div class="slide"><div class="ph"><img src="bilder/render-w5-kueche-blau-1200.webp" alt="Küche W5 mit Fronten in Dunkelblau" loading="lazy"><p class="bsp">Bildbeispiel</p></div><p class="cap"><b>W5 · Dunkelblau</b><span>Granitabdeckung, Miele-Geräte</span></p></div>
-      <div class="slide"><div class="ph"><img src="bilder/render-w6-kueche-salbei-1200.webp" alt="Küche W6 mit Fronten in Salbeigrün" loading="lazy"><p class="bsp">Bildbeispiel</p></div><p class="cap"><b>W6 · Salbeigrün</b><span>Variante mit Keramikplatten</span></p></div>
-      <div class="slide"><div class="ph"><img src="bilder/render-w2-kueche-1200.webp" alt="Küche im Erdgeschoss mit Zugang zum Gartensitzplatz" loading="lazy"><p class="bsp">Bildbeispiel</p></div><p class="cap"><b>Erdgeschoss</b><span>Offen zum Wohnen und Essen</span></p></div>
-      <div class="slide"><div class="ph"><img src="bilder/render-w5-bad-1200.webp" alt="Bad mit Dachfenster über der bodenebenen Dusche" loading="lazy"><p class="bsp">Bildbeispiel</p></div><p class="cap"><b>Bad im Dachgeschoss</b><span>Bodenebene Dusche, Dachfenster</span></p></div>
-    </div>
-    <div class="prog"><i id="progbar"></i></div>
-  </div>
-</section>
-
-<!-- ============ PLÄNE ============ -->
-<section class="band alt" id="plaene">
+<!-- ============ 03 FILM ============ -->
+<section class="band alt" id="film">
   <div class="wrap">
     <div class="head rev">
-      <p class="lbl">Pläne und Ausstattung</p>
-      <h2>Vom Untergeschoss <span class="serif">bis zur Galerie</span></h2>
-      <p>Personenlift vom Untergeschoss bis ins Dachgeschoss, Hobbyräume im Untergeschoss, Veloparkplätze beim Eingang.</p>
+      <p class="lbl">Rundgang</p>
+      <h2>Das Haus <span class="serif">im Film</span></h2>
+      <p>Ein kurzer Rundflug: vom Eingang rund ums Haus und wieder zurück zum Eingang.</p>
     </div>
-    <div class="two">
-      <div class="plan rev"><img src="bilder/schnitt-1100.jpg" alt="Schnitt durch das Mehrfamilienhaus Hauptstrasse 58" loading="lazy"></div>
+    <div class="filmbox rev">
+      <video controls preload="none" playsinline poster="../hauptstrasse58-boeckten/film/hauptstrasse58-film-poster.webp">
+        <source src="../hauptstrasse58-boeckten/film/hauptstrasse58-film.mp4" type="video/mp4">
+        Ihr Browser kann dieses Video nicht abspielen.
+      </video>
+    </div>
+    <p class="note rev">Der Film zeigt eine Visualisierung des Projekts, kein fertiges Gebäude.</p>
+  </div>
+</section>
+
+<!-- ============ 04 AUSSTATTUNG ============ -->
+<section class="band" id="ausstattung">
+  <div class="wrap">
+    <div class="head rev">
+      <p class="lbl">Ausstattung</p>
+      <h2>Hochwertig <span class="serif">bis ins Detail</span></h2>
+      <p>Küchen, Einbauschränke und Möbel entstehen in der eigenen Schreinerei. Was im Baubeschrieb steht, lässt sich im Rahmen der Bemusterung anpassen.</p>
+    </div>
+
+    <div class="feat rev">
+      <div><span class="n">01</span><h3>Küchen nach Mass</h3><p>Aus der eigenen Schreinerei, mit Granitabdeckung und Geräten von Miele. Fronten, Griffe und Abdeckung wählbar.</p></div>
+      <div><span class="n">02</span><h3>Böden</h3><p>Eichenparkett oder Keramikplatten – beides ist in jeder Wohnung möglich.</p></div>
+      <div><span class="n">03</span><h3>Bäder</h3><p>Bodenebene Duschen, im Dachgeschoss mit Dachfenster über der Dusche.</p></div>
+      <div><span class="n">04</span><h3>Lift und Hobbyraum</h3><p>Personenlift vom Untergeschoss bis ins Dachgeschoss. Zu jeder Wohnung ein Hobbyraum im Untergeschoss.</p></div>
+      <div><span class="n">05</span><h3>Galerie unter dem Dach</h3><p>In W5 und W6 kommen rund 55 m² Galerie dazu – als Arbeiten, Spielen oder zweites Wohnzimmer.</p></div>
+      <div><span class="n">06</span><h3>Käuferwünsche</h3><p>Wer früh kauft, bestimmt Material und Ausbau mit. Änderungen laufen über die Bemusterung.</p></div>
+    </div>
+
+    <div class="two" style="margin-top:clamp(40px,5vw,72px)">
       <div class="rev">
+        <h3 class="sub-h">Kurz und bündig</h3>
         <dl class="spec">
           <dt>Böden Wohnräume</dt><dd>Eichenparkett oder Keramikplatten</dd>
           <dt>Küche</dt><dd>Nach Mass, Granitabdeckung</dd>
@@ -387,32 +631,216 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
           <dt>Hobbyraum</dt><dd>Zu jeder Wohnung einer im UG</dd>
           <dt>Erschliessung</dt><dd>Personenlift UG bis DG</dd>
           <dt>Velo</dt><dd>5 Veloparkplätze</dd>
-          <dt>Architektur und Bauleitung</dt><dd>HBY Property</dd>
-          <dt>Verkauf</dt><dd>HBY Property</dd>
+          <dt>Heizung und Technik</dt><dd>Gemäss Baubeschrieb</dd>
+          <dt>Architektur und Bauleitung</dt><dd>HBY Property GmbH</dd>
+          <dt>Küchen und Innenausbau</dt><dd>Holz Ausbau &amp; Montage GmbH</dd>
+          <dt>Verkauf</dt><dd>HBY Property GmbH</dd>
         </dl>
-        <p class="note">Architektur, Bauleitung und Verkauf liegen bei HBY Property – alles aus einer Hand.</p>
+      </div>
+      <div class="rev">
+        <h3 class="sub-h">Zwei Küchenwelten</h3>
+        <p style="color:var(--muted);margin:0 0 18px">W5 zeigt die Küche mit Fronten in Dunkelblau, W6 die Variante in Salbeigrün mit Keramikplatten. Beide Linien sind für jede Wohnung wählbar.</p>
+        <button class="plan" type="button" data-full="bilder/render-w5-kueche-blau-1200.webp" data-cap="Küche W5 mit Fronten in Dunkelblau (Bildbeispiel)" style="background:var(--ink3)">
+          <img src="bilder/render-w5-kueche-blau-1200.webp" alt="Küche mit Fronten in Dunkelblau" loading="lazy" decoding="async">
+          <span class="zoom">Vergrössern</span>
+        </button>
+        <p class="plancap">Küche W5 · Dunkelblau mit Granitabdeckung (Bildbeispiel)</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ KONTAKT ============ -->
+<!-- ============ Küchenreihe (gehört zu Ausstattung) ============ -->
+<section class="reel" id="kuechen" aria-label="Küchen und Bäder">
+  <div class="pin">
+    <div class="reel-head">
+      <p class="lbl">Einblicke · Küchen und Innenausbau von Holz Ausbau &amp; Montage</p>
+      <h2>Räume mit Licht und <span class="serif">klaren Materialien</span></h2>
+    </div>
+    <div class="track" id="track">
+      <div class="slide"><button class="ph" type="button" data-full="bilder/render-w5-kueche-blau-1200.webp" data-cap="Küche W5 · Dunkelblau (Bildbeispiel)" aria-label="Bild vergrössern"><img src="bilder/render-w5-kueche-blau-1200.webp" alt="Küche W5 mit Fronten in Dunkelblau" loading="lazy" decoding="async"><span class="bsp">Bildbeispiel</span></button><p class="cap"><b>W5 · Dunkelblau</b><span>Granitabdeckung, Miele-Geräte</span></p></div>
+      <div class="slide"><button class="ph" type="button" data-full="bilder/render-w6-kueche-salbei-1200.webp" data-cap="Küche W6 · Salbeigrün (Bildbeispiel)" aria-label="Bild vergrössern"><img src="bilder/render-w6-kueche-salbei-1200.webp" alt="Küche W6 mit Fronten in Salbeigrün" loading="lazy" decoding="async"><span class="bsp">Bildbeispiel</span></button><p class="cap"><b>W6 · Salbeigrün</b><span>Variante mit Keramikplatten</span></p></div>
+      <div class="slide"><button class="ph" type="button" data-full="bilder/render-w2-kueche-1200.webp" data-cap="Küche im Erdgeschoss (Bildbeispiel)" aria-label="Bild vergrössern"><img src="bilder/render-w2-kueche-1200.webp" alt="Küche im Erdgeschoss mit Zugang zum Gartensitzplatz" loading="lazy" decoding="async"><span class="bsp">Bildbeispiel</span></button><p class="cap"><b>Erdgeschoss</b><span>Offen zum Wohnen und Essen</span></p></div>
+      <div class="slide"><button class="ph" type="button" data-full="bilder/render-w5-bad-1200.webp" data-cap="Bad im Dachgeschoss (Bildbeispiel)" aria-label="Bild vergrössern"><img src="bilder/render-w5-bad-1200.webp" alt="Bad mit Dachfenster über der bodenebenen Dusche" loading="lazy" decoding="async"><span class="bsp">Bildbeispiel</span></button><p class="cap"><b>Bad im Dachgeschoss</b><span>Bodenebene Dusche, Dachfenster</span></p></div>
+      <div class="slide"><button class="ph" type="button" data-full="bilder/render-w2-bad-1200.webp" data-cap="Bad im Erdgeschoss (Bildbeispiel)" aria-label="Bild vergrössern"><img src="bilder/render-w2-bad-1200.webp" alt="Bad im Erdgeschoss" loading="lazy" decoding="async"><span class="bsp">Bildbeispiel</span></button><p class="cap"><b>Bad im Erdgeschoss</b><span>Bodenebene Dusche</span></p></div>
+      <div class="slide"><button class="ph" type="button" data-full="bilder/render-w5-galerie.webp" data-cap="Galerie unter dem Dach (Bildbeispiel)" aria-label="Bild vergrössern"><img src="bilder/render-w5-galerie-1200.webp" alt="Galerie unter dem Dach" loading="lazy" decoding="async"><span class="bsp">Bildbeispiel</span></button><p class="cap"><b>Galerie</b><span>Rund 55 m² unter dem First</span></p></div>
+    </div>
+    <div class="prog"><i id="progbar"></i></div>
+  </div>
+</section>
+
+<!-- ============ 05 PLÄNE ============ -->
+<section class="band alt" id="plaene">
+  <div class="wrap">
+    <div class="head rev">
+      <p class="lbl">Pläne</p>
+      <h2>Vom Untergeschoss <span class="serif">bis zur Galerie</span></h2>
+      <p>Grundrisse, Schnitt und Ansichten. Zum Vergrössern auf den Plan tippen; die Verkaufsdokumentation mit allen Plänen erhalten Sie auf Anfrage.</p>
+    </div>
+
+    <div class="rev">
+      <div class="tabs" id="plantabs" role="tablist" aria-label="Geschoss wählen">
+        <button type="button" role="tab" data-p="ug" aria-selected="false">Untergeschoss</button>
+        <button type="button" role="tab" data-p="eg" aria-selected="true">Erdgeschoss</button>
+        <button type="button" role="tab" data-p="og" aria-selected="false">1. Obergeschoss</button>
+        <button type="button" role="tab" data-p="dg" aria-selected="false">Dachgeschoss</button>
+        <button type="button" role="tab" data-p="galerie" aria-selected="false">Galerie</button>
+        <button type="button" role="tab" data-p="schnitt" aria-selected="false">Schnitt</button>
+      </div>
+      <div class="two">
+        <div>
+          <button class="plan" type="button" id="planbox" data-full="bilder/grundriss-eg-2000.webp" data-cap="Erdgeschoss · W1 und W2">
+            <img id="planimg" src="bilder/grundriss-eg-1200.webp" alt="Grundriss Erdgeschoss" loading="lazy" decoding="async">
+            <span class="zoom">Vergrössern</span>
+          </button>
+          <p class="plancap" id="plancap">Erdgeschoss · zwei Gartenwohnungen mit Sitzplatz, W1 und W2</p>
+        </div>
+        <div>
+          <h3 class="sub-h">Was auf diesem Geschoss liegt</h3>
+          <dl class="spec" id="planspec"></dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="ans rev">
+      <button type="button" data-full="bilder/ansicht-1-2000.webp" data-cap="Ansicht 1"><img src="bilder/ansicht-1-1200.webp" alt="Ansicht 1" loading="lazy" decoding="async"><em>Ansicht 1</em></button>
+      <button type="button" data-full="bilder/ansicht-2-2000.webp" data-cap="Ansicht 2"><img src="bilder/ansicht-2-1200.webp" alt="Ansicht 2" loading="lazy" decoding="async"><em>Ansicht 2</em></button>
+      <button type="button" data-full="bilder/ansicht-3-2000.webp" data-cap="Ansicht 3"><img src="bilder/ansicht-3-1200.webp" alt="Ansicht 3" loading="lazy" decoding="async"><em>Ansicht 3</em></button>
+      <button type="button" data-full="bilder/ansicht-4-2000.webp" data-cap="Ansicht 4"><img src="bilder/ansicht-4-1200.webp" alt="Ansicht 4" loading="lazy" decoding="async"><em>Ansicht 4</em></button>
+    </div>
+    <p class="note rev">Pläne aus der Baueingabe, nicht massstäblich. Massgebend sind die bewilligten Pläne, der Baubeschrieb und der Begründungsakt.</p>
+  </div>
+</section>
+
+<!-- ============ 06 LAGE ============ -->
+<section class="band" id="lage">
+  <div class="wrap">
+    <div class="head rev">
+      <p class="lbl">Lage</p>
+      <h2>Böckten im <span class="serif">mittleren Ergolztal</span></h2>
+      <p>Böckten ist eine ruhige Wohngemeinde mit rund 850 Einwohnerinnen und Einwohnern im Bezirk Sissach, Kanton Basel-Landschaft. Das Dorf liegt zwischen Sissach und Gelterkinden, umgeben von Wiesen, Rebbergen und Wald.</p>
+    </div>
+    <div class="rev">
+      <p style="color:var(--muted);max-width:56ch;margin:0">Wer hier wohnt, geniesst die Ruhe eines Dorfs und ist trotzdem in wenigen Minuten in den Regionalzentren – mit Bahn und Autobahn rasch in Basel.</p>
+      <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Hauptstrasse%2058%2C%204461%20B%C3%B6ckten" target="_blank" rel="noopener">Hauptstrasse 58, 4461 Böckten – in Karte öffnen</a>
+    </div>
+    <dl class="lagegrid rev">
+      <div><dt>Schule</dt><dd>Kindergarten und Primarschule im Dorf; die Sekundarschule besuchen die Kinder in Sissach.</dd></div>
+      <div><dt>Einkauf</dt><dd>Lidl im Dorf an der Hauptstrasse; weitere Läden, Ärzte, Banken und Gastronomie in Sissach und Gelterkinden.</dd></div>
+      <div><dt>Bus</dt><dd>Haltestelle im Dorf, Buslinie zwischen Bahnhof Sissach und Gelterkinden.</dd></div>
+      <div><dt>Bahn</dt><dd>Ab Sissach und Gelterkinden regelmässig nach Basel (rund 20 Minuten) sowie über Olten Richtung Zürich, Bern und Luzern.</dd></div>
+      <div><dt>Auto</dt><dd>Autobahnanschluss A2 in Sissach, rund 30 Minuten nach Basel.</dd></div>
+      <div><dt>Naherholung</dt><dd>Rebberge, Wald und Ergolz vor der Haustür, Spazier- und Velowege direkt ab Dorf.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 07 KAUF ============ -->
+<section class="band alt" id="kauf">
+  <div class="wrap">
+    <div class="head rev">
+      <p class="lbl">Der Weg zur Wohnung</p>
+      <h2>In fünf Schritten <span class="serif">zur eigenen Wohnung</span></h2>
+      <p>Von der ersten Beratung bis zur Schlüsselübergabe begleitet Sie dieselbe Ansprechperson.</p>
+    </div>
+
+    <div class="steps rev">
+      <div><span class="n">1</span><h3>Beratung</h3><p>Persönliches Gespräch ohne Verpflichtung, wir gehen auf Ihre Wünsche und Anforderungen ein.</p></div>
+      <div><span class="n">2</span><h3>Finanzierung</h3><p>Finanzierungsbestätigung der Bank, Reservationsvereinbarung mit Anzahlung.</p></div>
+      <div><span class="n">3</span><h3>Beurkundung</h3><p>Öffentlich beurkundeter Kaufvertrag, Zahlung gemäss Zahlungsplan und Baufortschritt.</p></div>
+      <div><span class="n">4</span><h3>Bemusterung</h3><p>Auswahl der Materialien im Rahmen des Baubeschriebs.</p></div>
+      <div><span class="n">5</span><h3>Übergabe</h3><p>Restzahlung bei Eigentumsübertragung, Schlüsselübergabe.</p></div>
+    </div>
+
+    <div class="calc rev">
+      <p class="lbl">Schritt 2 · Richtwert</p>
+      <h3 style="font-size:clamp(1.4rem,3vw,2rem);margin:12px 0 26px">Was eine Wohnung <span class="serif">ungefähr kostet</span></h3>
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <label for="ca-obj">Wohnung <b id="ca-objv">W5 · CHF 1’240’000</b></label>
+            <select id="ca-obj">
+              <option value="1240000" data-n="W5 · Dach-Maisonette">W5 · Dach-Maisonette · CHF 1’240’000</option>
+              <option value="1240000" data-n="W6 · Dach-Maisonette">W6 · Dach-Maisonette · CHF 1’240’000</option>
+              <option value="900000" data-n="W4 · Etagenwohnung">W4 · Etagenwohnung · CHF 900’000</option>
+              <option value="0" data-n="Eigener Betrag">Eigener Betrag</option>
+            </select>
+          </div>
+          <div class="field" id="ca-ownwrap" hidden>
+            <label for="ca-own">Kaufpreis in CHF</label>
+            <input type="number" id="ca-own" value="1000000" min="100000" max="9000000" step="10000">
+          </div>
+          <div class="field">
+            <label for="ca-ek">Eigenmittel <b><span id="ca-ekp">20</span> % · <span id="ca-ekv" class="tnum">CHF 248’000</span></b></label>
+            <input type="range" id="ca-ek" min="20" max="60" step="1" value="20">
+          </div>
+          <div class="field">
+            <label for="ca-zins">Kalkulatorischer Zins <b><span id="ca-zinsv">5.0</span> %</b></label>
+            <input type="range" id="ca-zins" min="2" max="6" step="0.25" value="5">
+          </div>
+        </div>
+        <div>
+          <div class="calc-out">
+            <dl>
+              <dt>Hypothek</dt><dd class="tnum" id="ca-hyp">—</dd>
+              <dt>Kalkulatorischer Zins</dt><dd class="tnum" id="ca-zi">—</dd>
+              <dt>Amortisation auf 66⅔ % in 15 Jahren</dt><dd class="tnum" id="ca-am">—</dd>
+              <dt>Unterhalt und Nebenkosten (1 %)</dt><dd class="tnum" id="ca-nk">—</dd>
+            </dl>
+            <div class="calc-tot"><span>Kalkulatorische Kosten pro Jahr</span><b class="tnum" id="ca-tot">—</b></div>
+            <div class="calc-tot" style="border:0;padding-top:4px"><span>Richtwert Einkommen (Tragbarkeit ⅓)</span><b class="tnum" id="ca-eink" style="font-size:1.1rem">—</b></div>
+            <div class="flag" id="ca-flag"></div>
+          </div>
+          <p class="hinweis">Unverbindlicher Richtwert nach der üblichen Schweizer Tragbarkeitsrechnung: kalkulatorischer Zinssatz, Amortisation der zweiten Hypothek auf 66⅔ % des Kaufpreises innert 15 Jahren, 1 % für Unterhalt und Nebenkosten; tragbar gilt, wenn die Summe rund einen Drittel des Bruttoeinkommens nicht übersteigt. Keine Finanzierungszusage und keine Beratung – massgebend ist die Berechnung Ihrer Bank. Handänderungs- und Notariatskosten sind nicht enthalten.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-h rev" style="margin-top:clamp(50px,6vw,90px)">Aus einer Hand</h3>
+    <div class="head rev" style="margin-bottom:0">
+      <h2 style="font-size:clamp(1.6rem,3.6vw,2.6rem);margin-top:0">Planung, Bau und Ausbau <span class="serif">im gleichen Haus</span></h2>
+    </div>
+    <div class="team rev">
+      <div>
+        <h3>HBY Property GmbH</h3>
+        <p class="role">Architektur, Bauleitung, Verkauf</p>
+        <p>Plant und realisiert das Projekt und begleitet Käuferinnen und Käufer vom ersten Gespräch bis zur Übergabe.</p>
+      </div>
+      <div>
+        <h3>Holz Ausbau &amp; Montage GmbH</h3>
+        <p class="role">Küchen, Parkett, Schränke, Türen</p>
+        <p>Fertigt Küchen, Einbauschränke und Möbel nach Mass in der eigenen Schreinerei und liefert Parkett und Türen. Ausstellung in Pratteln. <a href="https://holzausbau.ch" target="_blank" rel="noopener">holzausbau.ch</a></p>
+      </div>
+      <div>
+        <img src="bilder/shaswar-pusdary-480.webp" alt="Shaswar Pusdary" loading="lazy" decoding="async" width="68" height="68">
+        <h3>Shaswar Pusdary</h3>
+        <p class="role">Architekt, HBY Property</p>
+        <p>Mitverantwortung für Planung und Projektleitung. Studium der Architektur an der Hochschule Wiesbaden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 KONTAKT ============ -->
 <section class="band end" id="kontakt">
   <div class="wrap">
     <p class="lbl rev">Kontakt</p>
-    <h2 class="rev">Dokumentation <span class="serif">anfragen</span></h2>
-    <div class="row rev">
-      <div>
-        <p class="lbl">E-Mail</p>
-        <a class="mail" href="mailto:boeckten@hby.ch">boeckten@hby.ch</a>
+    <h2 class="rev">Wir beraten Sie <span class="serif">gerne persönlich.</span></h2>
+    <div class="kon">
+      <div class="rev">
+        <p style="color:var(--muted);max-width:46ch;margin:18px 0 0">Verkaufsdokumentation, Baubeschrieb und Pläne erhalten Sie auf Anfrage. Gerne vereinbaren wir einen Termin für eine Beratung vor Ort oder in Aesch.</p>
+        <div class="btns">
+          <a class="cta solid" href="mailto:boeckten@hby.ch?subject=Dokumentation%20Hauptstrasse%2058%2C%20B%C3%B6ckten&amp;body=Guten%20Tag%0A%0AIch%20interessiere%20mich%20f%C3%BCr%20eine%20Wohnung%20an%20der%20Hauptstrasse%2058%20in%20B%C3%B6ckten%20und%20bitte%20um%20die%20Verkaufsdokumentation.%0A%0AFreundliche%20Gr%C3%BCsse%0A">Dokumentation anfragen</a>
+          <a class="cta" href="tel:+41796588668">Anrufen</a>
+          <a class="cta" href="https://projektraum-schweiz.ch/hauptstrasse58-boeckten/">Zur Hauptseite</a>
+        </div>
       </div>
-      <div>
-        <p class="lbl">Objekt</p>
-        <p style="margin:6px 0 0">Hauptstrasse 58<br>4461 Böckten BL</p>
-      </div>
-      <div>
-        <p class="lbl">Verkauf und Planung</p>
-        <p style="margin:6px 0 0">HBY Property GmbH</p>
+      <div class="vcard rev">
+        <h3>Yannick Imfeld</h3>
+        <p class="role">Verkauf · HBY Property GmbH</p>
+        <a href="tel:+41796588668">+41 79 658 86 68</a>
+        <a href="mailto:boeckten@hby.ch">boeckten@hby.ch</a>
+        <p class="adr">Feldstrasse 80, 8180 Bülach<br>Standort Region Basel: Im Augarten 44, 4147 Aesch</p>
       </div>
     </div>
   </div>
@@ -421,10 +849,23 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
 <footer>
   <div class="wrap fin">
     <span>Hauptstrasse 58, 4461 Böckten · HBY Property GmbH</span>
+    <span><a href="../hauptstrasse58-boeckten/impressum.html">Impressum</a> · <a href="../hauptstrasse58-boeckten/datenschutz.html">Datenschutz</a></span>
     <span>Visualisierungen sind Bildbeispiele. Flächen ca.</span>
   </div>
 </footer>
 
+<div class="actbar" id="actbar">
+  <a href="tel:+41796588668">Anrufen</a>
+  <a class="pri" href="mailto:boeckten@hby.ch?subject=Dokumentation%20Hauptstrasse%2058%2C%20B%C3%B6ckten">Dokumentation</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht">
+  <button class="x" id="lbx" aria-label="Schliessen">&times;</button>
+  <button class="nv pv" id="lbpv" aria-label="Vorheriges Bild">&lsaquo;</button>
+  <img id="lbimg" src="" alt="">
+  <button class="nv nx" id="lbnx" aria-label="Nächstes Bild">&rsaquo;</button>
+  <p class="cap" id="lbcap"></p>
+</div>
 
 <script>
 (function(){
@@ -434,12 +875,13 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
   var smooth=function(t){return t*t*(3-2*t);};
   var easeOut=function(t){return 1-Math.pow(1-t,3);};
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id);};
+  var chf=function(n){return 'CHF\u00a0'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u2019');};
 
   function pinProgress(el){
     var r=el.getBoundingClientRect(), vh=window.innerHeight;
     return {p:clamp(-r.top/Math.max(1,r.height-vh)),rect:r,vh:vh};
   }
-
   var subs=[];
   function onFrame(fn){subs.push(fn);}
   function drive(section,render){
@@ -453,38 +895,33 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
   }
   (function loop(){ for(var i=0;i<subs.length;i++)subs[i](); requestAnimationFrame(loop); })();
 
-  /* ---------- STAGE: Kamerafahrt ---------- */
-  // 0.00-0.11  Aussenbild haelt, Titel steht
-  // 0.08-0.20  Titel geht, Eingang kommt
-  // 0.22-0.38  Erdgeschoss
-  // 0.40-0.56  1. Obergeschoss
-  // 0.58-0.74  Dachgeschoss
-  // 0.76-1.00  Galerie
+  /* ---------- 01 KAMERAFAHRT ---------- */
   var SHOTS=[
-    {in:[0.00,0.00],out:[0.13,0.21]},
-    {in:[0.13,0.21],out:[0.31,0.39]},
-    {in:[0.31,0.39],out:[0.47,0.55]},
-    {in:[0.47,0.55],out:[0.63,0.71]},
-    {in:[0.63,0.71],out:[0.79,0.86]},
-    {in:[0.79,0.86],out:[1.01,1.02]}
+    {in:[0.00,0.00],out:[0.10,0.16]},
+    {in:[0.10,0.16],out:[0.28,0.34]},
+    {in:[0.28,0.34],out:[0.46,0.52]},
+    {in:[0.46,0.52],out:[0.64,0.70]},
+    {in:[0.64,0.70],out:[0.82,0.88]},
+    {in:[0.82,0.88],out:[1.01,1.02]}
   ];
   var CARDS=[
     null,
-    {t:'Eingang und Umgebung',s:'Gemeinschaft',d:[['Veloparkplätze','5'],['Hobbyraum','zu jeder Wohnung'],['Lift','UG bis DG']],p:''},
-    {t:'W1 · Erdgeschoss',s:'im Verkauf',d:[['Wohnfläche','112 m²'],['Gartensitzplatz','ca. 20 m²'],['Hobbyraum UG','vorhanden']],p:'Preis auf Anfrage'},
-    {t:'W4 · 1. Obergeschoss',s:'Kauf oder Miete',d:[['Wohnfläche','112 m²'],['Balkon','ca. 12 m²'],['Hobbyraum UG','vorhanden']],p:'CHF 900\u2019000'},
-    {t:'W5 · Dachgeschoss',s:'verfügbar',d:[['Wohnfläche','154.5 m²'],['Dachbalkon','27.96 m²'],['Hobbyraum UG','18.65 m²']],p:'CHF 1\u2019240\u2019000'},
-    {t:'Galerie',s:'W5 und W6',d:[['Galeriefläche','rund 55 m²'],['W5 total','154.5 m²'],['W6 total','155.0 m²']],p:'je CHF 1\u2019240\u2019000'}
+    {t:'Eingang und Umgebung',s:'Gemeinschaft',d:[['Veloparkplätze','5'],['Hobbyraum','zu jeder Wohnung'],['Lift','UG bis DG']],p:'',a:'#ausstattung',al:'Ausstattung'},
+    {t:'W1 · Erdgeschoss',s:'im Verkauf',d:[['Wohnfläche','112 m²'],['Gartensitzplatz','ca. 20 m²'],['Hobbyraum UG','vorhanden']],p:'Preis auf Anfrage',a:'#w1',al:'Details'},
+    {t:'W4 · 1. Obergeschoss',s:'Kauf oder Miete',d:[['Wohnfläche','112 m²'],['Balkon','ca. 12 m²'],['Hobbyraum UG','vorhanden']],p:'CHF 900\u2019000',a:'#w4',al:'Details'},
+    {t:'W5 · Dachgeschoss',s:'verfügbar',d:[['Wohnfläche','154.5 m²'],['Dachbalkon','27.96 m²'],['Hobbyraum UG','18.65 m²']],p:'CHF 1\u2019240\u2019000',a:'#w5',al:'Details'},
+    {t:'Galerie',s:'W5 und W6',d:[['Galeriefläche','rund 55 m²'],['W5 total','154.5 m²'],['W6 total','155.0 m²']],p:'je CHF 1\u2019240\u2019000',a:'#w5',al:'Details'}
   ];
 
-  var stage=document.getElementById('fahrt');
+  var stage=$('fahrt');
   var shots=[].slice.call(stage.querySelectorAll('.shot'));
-  var heroCopy=document.getElementById('herocopy');
-  var hint=document.getElementById('hint');
-  var rail=document.getElementById('rail');
+  var heroCopy=$('herocopy'), hint=$('hint'), rail=$('rail'), mrail=$('mrail');
   var rows=[].slice.call(rail.querySelectorAll('.r'));
-  var card=document.getElementById('card');
-  var cT=document.getElementById('c-t'),cS=document.getElementById('c-s'),cDl=document.getElementById('c-dl'),cP=document.getElementById('c-p');
+  var mbars=[].slice.call(mrail.querySelectorAll('i'));
+  var mfl=$('mfl');
+  var FLOORS=['Aussen','Eingang','Erdgeschoss','1. Obergeschoss','Dachgeschoss','Galerie'];
+  var card=$('card');
+  var cT=$('c-t'),cS=$('c-s'),cDl=$('c-dl'),cP=$('c-p'),cPv=$('c-pv'),cA=$('c-a');
   var curCard=-1;
 
   function paintCard(i){
@@ -494,36 +931,48 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
     var h='';
     for(var k=0;k<c.d.length;k++){h+='<dt>'+c.d[k][0]+'</dt><dd class="tnum">'+c.d[k][1]+'</dd>';}
     cDl.innerHTML=h;
-    cP.textContent=c.p; cP.style.display=c.p?'block':'none';
+    cPv.textContent=c.p||'';
+    cA.setAttribute('href',c.a||'#wohnungen'); cA.textContent=c.al||'Details';
+    cP.style.display='flex';
   }
 
+  // Scroll-Ziel eines Geschosses: Mitte des jeweiligen Halts
+  function shotTarget(i){
+    var h=stage.offsetHeight-window.innerHeight;
+    var mid=(SHOTS[i].in[1]+Math.min(1,SHOTS[i].out[0]))/2;
+    return stage.offsetTop+h*mid;
+  }
+  rows.forEach(function(r,i){
+    r.addEventListener('click',function(e){
+      e.preventDefault();
+      window.scrollTo({top:shotTarget(i),behavior:reduced?'auto':'smooth'});
+    });
+  });
+
   drive(stage,function(p){
-    // Bilder: Kreuzblende + langsame Annaeherung
     for(var i=0;i<shots.length;i++){
       var s=SHOTS[i];
       var a=smooth(range(p,s.in[0],s.in[1]));
-      var b=smooth(range(p,s.out[0],s.out[1])); void b;
-      var o=i===0?1:a;
-      shots[i].style.opacity=String(o);
+      shots[i].style.opacity=String(i===0?1:a);
       var own=range(p,s.in[0],s.out[1]);
       var sc=1.085-0.085*easeOut(own);
       shots[i].style.transform='scale('+sc.toFixed(4)+') translate3d(0,'+(own*-1.6).toFixed(3)+'%,0)';
     }
-    // Titel
     var tOut=smooth(range(p,0.06,0.15));
     heroCopy.style.opacity=String(1-tOut);
-    heroCopy.style.transform='translateY(calc(-50% - '+(tOut*5).toFixed(2)+'vh))';
+    heroCopy.style.setProperty('--ty',(tOut*5).toFixed(2)+'vh');
     hint.style.opacity=String(1-smooth(range(p,0.01,0.06)));
-    // Rail
-    rail.style.opacity=String(smooth(range(p,0.10,0.18)));
-    // aktives Geschoss
+    var railOp=smooth(range(p,0.10,0.18));
+    rail.style.opacity=String(railOp); mrail.style.opacity=String(railOp);
+
     var idx=0;
     for(var j=0;j<SHOTS.length;j++){ if(p>=SHOTS[j].in[0]+0.02) idx=j; }
     if(idx!==curCard){
       curCard=idx; paintCard(idx);
       for(var r=0;r<rows.length;r++) rows[r].classList.toggle('on',r===idx);
+      for(var m=0;m<mbars.length;m++) mbars[m].classList.toggle('on',m<=idx);
+      mfl.textContent=FLOORS[idx];
     }
-    // Karte ein-/ausblenden innerhalb des Halts
     if(CARDS[idx]){
       var s2=SHOTS[idx];
       var ca=smooth(range(p,s2.in[1],s2.in[1]+0.045));
@@ -534,12 +983,10 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
     }
   });
 
-  /* ---------- REEL ---------- */
-  var reel=document.getElementById('kuechen');
-  var track=document.getElementById('track');
-  var bar=document.getElementById('progbar');
+  /* ---------- Küchenreihe ---------- */
+  var reel=$('kuechen'), track=$('track'), bar=$('progbar');
   drive(reel,function(p){
-    var travel=Math.max(0,track.scrollWidth-window.innerWidth+ (window.innerWidth*0.04));
+    var travel=Math.max(0,track.scrollWidth-window.innerWidth+(window.innerWidth*0.04));
     var t=easeOut(range(p,0.08,0.94));
     track.style.transform='translate3d('+(-t*travel).toFixed(1)+'px,0,0)';
     bar.style.setProperty('--p',(t*100).toFixed(1)+'%');
@@ -554,16 +1001,17 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
     revs.forEach(function(el){io.observe(el);});
   } else { revs.forEach(function(el){el.classList.add('in');}); }
 
-  /* ---------- Nav: Zustand passend zum Scrollen ---------- */
-  var nav=document.getElementById('nav');
+  /* ---------- Navigation ---------- */
+  var nav=$('nav'), burger=$('burger'), menu=$('menu'), actbar=$('actbar');
   var links=[].slice.call(document.querySelectorAll('#navlinks a'));
-  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
-  var secs=ids.map(function(id){return document.getElementById(id);});
-  var lastOn=-1,lastSolid=null;
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var lastOn=-1,lastSolid=null,lastAct=null;
   onFrame(function(){
     var y=window.scrollY||window.pageYOffset;
     var solid=y>window.innerHeight*0.9;
     if(solid!==lastSolid){lastSolid=solid;nav.classList.toggle('solid',solid);}
+    var act=y>stage.offsetHeight*0.9;
+    if(act!==lastAct){lastAct=act;actbar.classList.toggle('show',act);}
     var mark=y+window.innerHeight*0.35, on=0;
     for(var i=0;i<secs.length;i++){ if(secs[i]&&secs[i].offsetTop<=mark) on=i; }
     if(on!==lastOn){
@@ -572,17 +1020,145 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
     }
   });
 
+  function setMenu(open){
+    nav.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Menü schliessen':'Menü öffnen');
+    menu.hidden=false;
+    document.body.classList.toggle('lock',open);
+    if(!open){ setTimeout(function(){ if(!nav.classList.contains('open')) menu.hidden=true; },360); }
+  }
+  menu.hidden=true;
+  burger.addEventListener('click',function(){ setMenu(!nav.classList.contains('open')); });
+  menu.addEventListener('click',function(e){ if(e.target.closest('a')) setMenu(false); });
+
   /* ---------- Anker weich ---------- */
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');
-    if(!a)return;
+    if(!a||a.classList.contains('r'))return;
     var id=a.getAttribute('href').slice(1);
     var el=id?document.getElementById(id):document.body;
     if(!el)return;
     e.preventDefault();
-    var top=id?Math.max(0,el.offsetTop-64):0;
+    var top=id?Math.max(0,el.getBoundingClientRect().top+window.scrollY-68):0;
     window.scrollTo({top:top,behavior:reduced?'auto':'smooth'});
+    if(id) history.replaceState(null,'','#'+id);
   });
+
+  /* ---------- Wohnungsfilter ---------- */
+  var fbtns=[].slice.call(document.querySelectorAll('.filter button'));
+  var units=[].slice.call(document.querySelectorAll('#units .unit'));
+  fbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.dataset.f;
+      fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      units.forEach(function(u){
+        var show=(f==='alle')||((u.dataset.cat||'').split(' ').indexOf(f)>-1);
+        u.hidden=!show;
+      });
+    });
+  });
+
+  /* ---------- Grundriss-Viewer ---------- */
+  var PLANS={
+    ug:{cap:'Untergeschoss · Hobbyräume, Technik und Veloabstellplätze',
+        spec:[['Hobbyräume','zu jeder Wohnung einer'],['Technik','Heizung und Hausanschluss'],['Lift','hält im UG'],['Velo','5 Plätze beim Eingang']]},
+    eg:{cap:'Erdgeschoss · zwei Gartenwohnungen mit Sitzplatz, W1 und W2',
+        spec:[['Wohnungen','W1 und W2'],['Zimmer','je 4½'],['Wohnfläche','je rund 112 m²'],['Aussenraum','Gartensitzplatz ca. 20 m²']]},
+    og:{cap:'1. Obergeschoss · zwei Etagenwohnungen mit Balkon, W3 und W4',
+        spec:[['Wohnungen','W3 und W4'],['Zimmer','je 4½'],['Wohnfläche','je rund 112 m²'],['Aussenraum','Balkon ca. 12 m²']]},
+    dg:{cap:'Dachgeschoss · zwei Maisonetten, W5 und W6, spiegelbildlich',
+        spec:[['Wohnungen','W5 und W6'],['Typ','Maisonette mit Galerie'],['Wohnfläche','154.5 und 155.0 m²'],['Dachbalkon','je 27.96 m²']]},
+    galerie:{cap:'Galerie · obere Ebene von W5 und W6',
+        spec:[['Gehört zu','W5 und W6'],['Fläche','je rund 55 m²'],['Nutzung','Arbeiten, Spielen, Wohnen'],['Licht','Dachfenster']]},
+    schnitt:{cap:'Schnitt · vom Untergeschoss bis unter den First',
+        spec:[['Geschosse','UG, EG, 1. OG, DG mit Galerie'],['Erschliessung','Personenlift UG bis DG'],['Dach','Satteldach mit Galerie']]}
+  };
+  var ptabs=[].slice.call(document.querySelectorAll('#plantabs button'));
+  var pimg=$('planimg'), pbox=$('planbox'), pcap=$('plancap'), pspec=$('planspec');
+  function showPlan(k){
+    var d=PLANS[k]; if(!d)return;
+    var base=(k==='schnitt')?'bilder/schnitt':'bilder/grundriss-'+k;
+    pimg.src=base+'-1200.webp';
+    pimg.alt=d.cap;
+    pbox.dataset.full=base+'-2000.webp';
+    pbox.dataset.cap=d.cap;
+    pcap.textContent=d.cap;
+    var h='';
+    for(var i=0;i<d.spec.length;i++) h+='<dt>'+d.spec[i][0]+'</dt><dd>'+d.spec[i][1]+'</dd>';
+    pspec.innerHTML=h;
+    ptabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===k?'true':'false');});
+  }
+  ptabs.forEach(function(b){ b.addEventListener('click',function(){showPlan(b.dataset.p);}); });
+  showPlan('eg');
+
+  /* ---------- Lightbox ---------- */
+  var lb=$('lb'), lbimg=$('lbimg'), lbcap=$('lbcap');
+  var gal=[], gi=0, lastFocus=null;
+  function collect(){ gal=[].slice.call(document.querySelectorAll('[data-full]')); }
+  function openLb(el){
+    collect(); gi=gal.indexOf(el); if(gi<0)gi=0;
+    lastFocus=el; show(); lb.classList.add('on'); document.body.classList.add('lock');
+    $('lbx').focus();
+  }
+  function show(){
+    var el=gal[gi]; if(!el)return;
+    lbimg.src=el.dataset.full; lbimg.alt=el.dataset.cap||'';
+    lbcap.textContent=el.dataset.cap||'';
+  }
+  function step(d){ if(!gal.length)return; gi=(gi+d+gal.length)%gal.length; show(); }
+  function closeLb(){ lb.classList.remove('on'); document.body.classList.remove('lock'); lbimg.src=''; if(lastFocus)lastFocus.focus(); }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-full]');
+    if(t){ e.preventDefault(); openLb(t); }
+  });
+  $('lbx').addEventListener('click',closeLb);
+  $('lbpv').addEventListener('click',function(e){e.stopPropagation();step(-1);});
+  $('lbnx').addEventListener('click',function(e){e.stopPropagation();step(1);});
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===lbimg) closeLb(); });
+  document.addEventListener('keydown',function(e){
+    if(nav.classList.contains('open')&&e.key==='Escape'){ setMenu(false); return; }
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')closeLb();
+    else if(e.key==='ArrowRight')step(1);
+    else if(e.key==='ArrowLeft')step(-1);
+  });
+
+  /* ---------- Finanzierungs-Richtwert ---------- */
+  var cObj=$('ca-obj'), cOwnW=$('ca-ownwrap'), cOwn=$('ca-own'), cEk=$('ca-ek'), cZins=$('ca-zins');
+  function price(){
+    var v=parseFloat(cObj.value)||0;
+    if(v===0) v=parseFloat(cOwn.value)||0;
+    return v;
+  }
+  function calc(){
+    var P=price(), e=parseFloat(cEk.value), z=parseFloat(cZins.value);
+    var EK=P*e/100, H=P-EK;
+    var zins=H*z/100;
+    var zweite=Math.max(0,H-P*2/3);
+    var amort=zweite/15;
+    var nk=P*0.01;
+    var tot=zins+amort+nk;
+    var eink=tot*3;
+    $('ca-objv').textContent=(cObj.selectedOptions[0].dataset.n||'')+' · '+chf(P);
+    $('ca-ekp').textContent=e;
+    $('ca-ekv').textContent=chf(EK);
+    $('ca-zinsv').textContent=z.toFixed(2).replace(/0$/,'');
+    $('ca-hyp').textContent=chf(H);
+    $('ca-zi').textContent=chf(zins)+' / Jahr';
+    $('ca-am').textContent=amort>0?chf(amort)+' / Jahr':'entfällt';
+    $('ca-nk').textContent=chf(nk)+' / Jahr';
+    $('ca-tot').textContent=chf(tot);
+    $('ca-eink').textContent=chf(eink);
+    var f=$('ca-flag');
+    f.className='flag '+(e>=20?'ok':'warn');
+    f.textContent=e>=20
+      ? 'Rund '+chf(tot/12)+' pro Monat. Banken rechnen üblicherweise mit mindestens 20 % Eigenmitteln, davon höchstens die Hälfte aus der Pensionskasse.'
+      : 'Unter 20 % Eigenmitteln finanzieren Banken in der Regel nicht.';
+  }
+  cObj.addEventListener('change',function(){ cOwnW.hidden=parseFloat(cObj.value)!==0; calc(); });
+  [cOwn,cEk,cZins].forEach(function(el){ el.addEventListener('input',calc); });
+  calc();
 
   paintCard(0);
 })();
